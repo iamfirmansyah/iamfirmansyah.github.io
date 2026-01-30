@@ -1,367 +1,1051 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>My Resume - Imam Firmansyah</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    
-    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imam Firmansyah - Lead Backend Developer</title>
+    <meta name="description" content="Lead Backend Developer specializing in healthcare system architecture, API design, and scalable backend solutions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-    <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
-    <link rel="stylesheet" href="css/animate.css">
-    
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/owl.theme.default.min.css">
-    <link rel="stylesheet" href="css/magnific-popup.css">
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-card-hover: rgba(255, 255, 255, 0.06);
+            --border: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            --text-primary: #f0f0f5;
+            --text-secondary: #8b8b9e;
+            --text-muted: #55556a;
+            --accent: #6c63ff;
+            --accent-light: #8b83ff;
+            --accent-glow: rgba(108, 99, 255, 0.15);
+            --green: #22c55e;
+            --green-glow: rgba(34, 197, 94, 0.15);
+        }
 
-    <link rel="stylesheet" href="css/aos.css">
+        html { scroll-behavior: smooth; }
 
-    <link rel="stylesheet" href="css/ionicons.min.css">
-    
-    <link rel="stylesheet" href="css/flaticon.css">
-    <link rel="stylesheet" href="css/icomoon.css">
-    <link rel="stylesheet" href="css/style.css">
-  </head>
-  <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
-	  
-	  
-    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light site-navbar-target" id="ftco-navbar">
-	    <div class="container">
-	      <a class="navbar-brand" href="index.html">Iam Fireman</a>
-	      <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-	        <span class="oi oi-menu"></span> Menu
-	      </button>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
 
-	      <div class="collapse navbar-collapse" id="ftco-nav">
-	        <ul class="navbar-nav nav ml-auto">
-	          <li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
-	          <li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
-	          <li class="nav-item"><a href="#skills-section" class="nav-link"><span>Skills</span></a></li>
-	          <li class="nav-item"><a href="#projects-section" class="nav-link"><span>Projects</span></a></li>
-	          <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
-	        </ul>
-	      </div>
-	    </div>
-	  </nav>
-	  <section id="home-section" class="hero">
-		  <div class="home-slider  owl-carousel">
-	      <div class="slider-item ">
-	      	<div class="overlay"></div>
-	        <div class="container">
-	          <div class="row d-md-flex no-gutters slider-text align-items-end justify-content-end" data-scrollax-parent="true">
-	          	<div class="one-third order-md-last img" style="background-image:url(images/bg_1.jpg);">
-	          		<div class="overlay"></div>
-	          	</div>
-		          <div class="one-forth d-flex  align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
-		          	<!-- <a href="https://vimeo.com/45830194" class="icon-video popup-vimeo d-flex justify-content-center align-items-center">
-	    						<span class="ion-ios-play play"></span>
-	    					</a> -->
-		          	<div class="text">
-		          		<span class="subheading">Hello</span>
-			            <h1 class="mb-4 mt-3">I'm <span>Imam Firmansyah</span></h1>
-			            <h2 class="mb-4">A Web Developer</h2>
-			            <p><a href="https://kontakk.com/wa/5a90f6" target="_blank" class="btn-custom">Hire me</a></p>
-		            </div>
-		          </div>
-	        	</div>
-	        </div>
-	      </div>
+        ::selection { background: var(--accent); color: white; }
 
-	    </div>
-    </section>
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
 
-    <section class="ftco-about ftco-counter img ftco-section" id="about-section">
-    	<div class="container">
-    		<div class="row d-flex">
-    			<div class="col-md-6 col-lg-5 d-flex">
-    				<div class="img-about img d-flex align-items-stretch">
-    					<div class="overlay"></div>
-	    				<div class="img d-flex align-self-stretch align-items-center" style="background-image:url(images/imam.jpeg);">
-	    				</div>
-    				</div>
-    			</div>
-    			<div class="col-md-6 col-lg-7 pl-lg-5 py-5">
-    				<div class="row justify-content-start pb-3">
-		          <div class="col-md-12 heading-section ftco-animate">
-		          	<span class="subheading">Hello There</span>
-		            <h2 class="mb-4" style="font-size: 34px; text-transform: capitalize;">About Me</h2>
-		            <p>Hello, My Name Is Imam Firmansyah, someone who likes the world of programming, accustomed to working on projects from clients and can work together as team, I hope you can enjoy the result of my efforts.</p>
-		          </div>
-		        </div>
-		        <div class="row">
-		        	<div class="col-md-6">
-		        		<div class="media block-6 services d-block ftco-animate">
-		              <div class="icon"><span class="flaticon-analysis"></span></div>
-		              <div class="media-body">
-		                <h3 class="heading mb-3">Web Developer</h3>
-		                <p>I love working on websites or application based website</p>
-		              </div>
-		            </div> 
-		        	</div>
-		        	<div class="col-md-6">
-		        		<div class="media block-6 services d-block ftco-animate">
-		              <div class="icon"><span class="flaticon-ux-design"></span></div>
-		              <div class="media-body">
-		                <h3 class="heading mb-3">Web Application</h3>
-		                <p>I love working on websites or application based website.</p>
-		              </div>
-		            </div> 
-		        	</div>
-		        </div>
-	          <div class="counter-wrap ftco-animate d-flex mt-md-3">
-              <div class="text p-4 pr-5 bg-primary">
-              	<p class="mb-0">
-	                <span class="number" data-number="10">0</span>
-	                <span>Finished Projects</span>
-                </p>
-              </div>
-	          </div>
-	        </div>
+        /* Container */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--text-primary); }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .mobile-toggle span {
+            width: 22px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content { position: relative; z-index: 1; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: var(--green-glow);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--green);
+            margin-bottom: 28px;
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--accent-light), #a78bfa, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 540px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn svg { width: 18px; height: 18px; }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 64px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-primary);
+        }
+
+        .stat-item p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* Sections */
+        section { padding: 100px 0; }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .section-desc {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 48px;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .about-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .info-item {
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+        }
+
+        .info-item .label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .info-item .value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 6px;
+        }
+
+        /* Tech Stack */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        .tech-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .tech-icon {
+            font-size: 1.2rem;
+            width: 32px;
+            text-align: center;
+        }
+
+        .tech-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .tech-category {
+            grid-column: 1 / -1;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 16px 0 4px;
+        }
+
+        .tech-category:first-child { padding-top: 0; }
+
+        /* Experience */
+        .timeline { position: relative; }
+
+        .timeline-item {
+            position: relative;
+            padding: 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .timeline-role {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .timeline-period {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: var(--accent-glow);
+            padding: 4px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .timeline-company {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .timeline-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .timeline-tag {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-secondary);
+        }
+
+        /* Projects */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            padding: 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .project-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .project-desc {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .project-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .project-stack span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 4px;
+            color: var(--text-muted);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-glow);
+            border-radius: 12px;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 2px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--accent); }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 15, 0.98);
+            z-index: 99;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+        }
+
+        .mobile-menu.active { display: flex; }
+
+        .mobile-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+
+            .hero h1 { font-size: 2.4rem; letter-spacing: -1px; }
+            .hero-stats { gap: 24px; flex-wrap: wrap; }
+
+            .about-grid { grid-template-columns: 1fr; gap: 32px; }
+            .about-info { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .project-grid { grid-template-columns: 1fr; }
+
+            .timeline-header { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+    <div class="container">
+        <a href="#" class="logo">imam<span>.</span>dev</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#stack">Tech Stack</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
         </div>
-    	</div>
-    </section>
-		
-		<section class="ftco-section bg-light" id="skills-section">
-			<div class="container">
-				<div class="row justify-content-center pb-5">
-          <div class="col-md-12 heading-section text-center ftco-animate">
-          	<span class="subheading">Skills</span>
-            <h2 class="mb-4">My Skills</h2>
-            <p>I have the some skills, such as.</p>
-          </div>
-        </div>
-				<div class="row">
-					<div class="col-md-6 animate-box">
-						<div class="progress-wrap ftco-animate">
-							<h3>Photoshop</h3>
-							<div class="progress">
-							 	<div class="progress-bar color-1" role="progressbar" aria-valuenow="75"
-							  	aria-valuemin="0" aria-valuemax="100" style="width:95%">
-							    <span>95%</span>
-							  	</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 animate-box">
-						<div class="progress-wrap ftco-animate">
-							<h3>Laravel</h3>
-							<div class="progress">
-							 	<div class="progress-bar color-2" role="progressbar" aria-valuenow="60"
-							  	aria-valuemin="0" aria-valuemax="100" style="width:80%">
-							    <span>80%</span>
-							  	</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 animate-box">
-						<div class="progress-wrap ftco-animate">
-							<h3>HTML5</h3>
-							<div class="progress">
-							 	<div class="progress-bar color-3" role="progressbar" aria-valuenow="85"
-							  	aria-valuemin="0" aria-valuemax="100" style="width:95%">
-							    <span>95%</span>
-							  	</div>
-							</div>
-						</div>
-					</div>
-					
-					<div class="col-md-6 animate-box">
-						<div class="progress-wrap ftco-animate">
-							<h3>SQL</h3>
-							<div class="progress">
-							 	<div class="progress-bar color-5" role="progressbar" aria-valuenow="70"
-							  	aria-valuemin="0" aria-valuemax="100" style="width:80%">
-							    <span>80%</span>
-							  	</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 animate-box">
-						<div class="progress-wrap ftco-animate">
-							<h3>CSS3</h3>
-							<div class="progress">
-							 	<div class="progress-bar color-4" role="progressbar" aria-valuenow="90"
-							  	aria-valuemin="0" aria-valuemax="100" style="width:95%">
-							    <span>95%</span>
-							  	</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 animate-box">
-						<div class="progress-wrap ftco-animate">
-							<h3>Java Script</h3>
-							<div class="progress">
-							 	<div class="progress-bar color-6" role="progressbar" aria-valuenow="80"
-							  	aria-valuemin="0" aria-valuemax="100" style="width:60%">
-							    <span>60%</span>
-							  	</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="row justify-content-center py-5 mt-5">
-          <div class="col-md-12 heading-section text-center ftco-animate">
-          	<span class="subheading">What I Do</span>
-            <h2 class="mb-4">Strategy, technique and a bit of magic</h2>
-            <p>experience & observation make you strong</p>
-          </div>
-        </div>
+        <button class="mobile-toggle" onclick="toggleMenu()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
 
-        <div class="row">
-					<div class="col-md-4 text-center d-flex ftco-animate">
-						<div class="services-1">
-							<span class="icon">
-								<i class="flaticon-analysis"></i>
-							</span>
-							<div class="desc">
-								<h3 class="mb-5"><a href="#">Observe</a></h3>
-								
-							</div>
-						</div>
-					</div>
-					<div class="col-md-4 text-center d-flex ftco-animate">
-						<div class="services-1">
-							<span class="icon">
-								<i class="flaticon-flasks"></i>
-							</span>
-							<div class="desc">
-								<h3 class="mb-5"><a href="#">Create</a></h3>
-								
-							</div>
-						</div>
-					</div>
-					<div class="col-md-4 text-center d-flex ftco-animate">
-						<div class="services-1">
-							<span class="icon">
-								<i class="flaticon-ideas"></i>
-							</span>
-							<div class="desc">
-								<h3 class="mb-5"><a href="#">Learn</a></h3>
-								
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="toggleMenu()">&times;</button>
+    <a href="#about" onclick="toggleMenu()">About</a>
+    <a href="#stack" onclick="toggleMenu()">Tech Stack</a>
+    <a href="#experience" onclick="toggleMenu()">Experience</a>
+    <a href="#projects" onclick="toggleMenu()">Projects</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
 
-		<section class="ftco-section ftco-hireme">
-			<div class="container">
-				<div class="row">
-					<div class="col-md-8 col-lg-9 d-flex align-items-center ftco-animate">
-						<h2>I'm <span>Available</span> For Freelancing</h2>
-					</div>
-					<div class="col-md-4 col-lg-3 d-flex align-items-center ftco-animate">
-						<p class="mb-0"><a href="https://kontakk.com/wa/5a90f6" target="_blank" class="btn btn-white py-4 px-5">Hire me</a></p>
-					</div>
-				</div>
-			</div>
-		</section>
- 
-
-    <section class="ftco-section ftco-project" id="projects-section">
-    	<div class="container">
-    		<div class="row justify-content-center pb-5">
-          <div class="col-md-12 heading-section text-center ftco-animate">
-          	<span class="subheading">Accomplishments</span>
-            <h2 class="mb-4">My Projects</h2>
-            <p>This my project, if you want to know about my project more. <br> you can visit my github</p>
-          </div>
-        </div>
-    		<div class="row">
-    			<div class="col-md-8">
-    				<div class="project img ftco-animate img-2 d-flex justify-content-center align-items-center" style="background-image: url(images/project-2.jpg);">
-    					<div class="overlay"></div>
-	    				<div class="text text-center p-4">
-	    					<h3><a href="https://github.com/iamfirmansyah/SIM-PERPUSTAKAAN-WIKRAMA">Perpustakaan Sekolah</a></h3>
-	    					<span>Web Application</span>
-	    				</div>
-    				</div>
-    			</div>
-    			<div class="col-md-4">
-    				<div class="row">
-    					<div class="col-md-12">
-		    				<div class="project img ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/resto.jpg);">
-		    					<div class="overlay"></div>
-			    				<div class="text text-center p-4">
-			    					<h3><a href="https://github.com/iamfirmansyah/Laravel-Restoran">Aplikasi Restoran</a></h3>
-			    					<span>Web Application</span>
-			    				</div>
-		    				</div>
-	    				</div>
-	    				<div class="col-md-12">
-		    				<div class="project img ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/bidan.jpg);">
-		    					<div class="overlay"></div>
-			    				<div class="text text-center p-4">
-			    					<h3><a href="https://github.com/iamfirmansyah/aplikasi-bidan">Aplikasi Bidan</a></h3>
-			    					<span>Web Application</span>
-			    				</div>
-		    				</div>
-	    				</div>
-    				</div>
-    			</div>
-    			<div class="col-md-4">
-    				<div class="project img ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/pedora.jpg);">
-    					<div class="overlay"></div>
-	    				<div class="text text-center p-4">
-	    					<h3><a href="https://github.com/iamfirmansyah/Pengaduan-Masyarakat">Pengaduan Masyarakat</a></h3>
-	    					<span>Web Application</span>
-	    				</div>
-    				</div>
-  				</div>
-  				<div class="col-md-8">
-    				<div class="project img ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/project-5.jpg);">
-    					<div class="overlay"></div>
-	    				<div class="text text-center p-4">
-	    					<h3><a href="https://github.com/iamfirmansyah/Pengaduan-Masyarakat">Pengaduan Masyarakat</a></h3>
-	    					<span>web application</span>
-	    				</div>
-    				</div>
-  				</div>
-    		</div>
-    	</div>
-    </section>
-
-
-    <section class="ftco-section contact-section ftco-no-pb" id="contact-section" style="padding-top: 0%">
-      <div class="container">
-      	<div class="row justify-content-center mb-5 pb-3">
-          <div class="col-md-7 heading-section text-center ftco-animate">
-            <span class="subheading">Contact</span>
-            <h2 class="mb-4">Contact Me</h2>
-            <p>Contact me if you want to work together i hope you enjoy with my CV <br> Thank you for visit my cv website
-            	<br><br>
-	               <a href="mailto:imamfirmansyah724@gmail.com" target="_blank"><span class="icon icon-envelope"></span><span class="text">&nbsp;&nbsp;imamfirmansyah724@gmail.com</span></a>
-
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Available for opportunities
+            </div>
+            <h1>
+                Hi, I'm Imam<br>
+                <span class="gradient">Backend Developer</span>
+            </h1>
+            <p class="hero-desc">
+                Lead Backend Developer specializing in healthcare system architecture,
+                API design, payment gateway integration, and building scalable backend solutions
+                with modern technologies.
             </p>
-          </div>
+            <div class="hero-actions">
+                <a href="mailto:imamfirmansyah724@gmail.com" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+                    Get in Touch
+                </a>
+                <a href="https://github.com/iamfirmansyah" target="_blank" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    GitHub
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3>2+</h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Repositories</p>
+                </div>
+                <div class="stat-item">
+                    <h3>10+</h3>
+                    <p>Projects Delivered</p>
+                </div>
+            </div>
         </div>
+    </div>
+</section>
 
+<!-- About -->
+<section id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="fade-up">
+                <p class="section-label">// about me</p>
+                <h2 class="section-title">Building reliable systems that scale</h2>
+                <div class="about-text">
+                    <p>
+                        I'm a Backend Developer based in Bogor, West Java, Indonesia. Currently working as
+                        <strong>Lead Backend Developer at PT YesDok Indonesia</strong>, where I architect and build
+                        healthcare systems handling complex data pipelines and third-party integrations.
+                    </p>
+                    <p>
+                        My expertise spans API design, payment gateway integration, and insurance provider
+                        connectivity using advanced encryption protocols (AES-256-CBC, RSA). I graduated in
+                        Computer Science from STTI NIIT I-Tech in 2024.
+                    </p>
+                    <p style="font-style: italic; color: var(--accent);">
+                        "Mulai aja dulu" &mdash; Just start.
+                    </p>
+                </div>
+            </div>
+            <div class="fade-up">
+                <div class="about-info">
+                    <div class="info-item">
+                        <div class="label">Location</div>
+                        <div class="value">Bogor, West Java</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Company</div>
+                        <div class="value">PT YesDok Indonesia</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Education</div>
+                        <div class="value">STTI NIIT I-Tech</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Degree</div>
+                        <div class="value">Computer Science</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-      </div>
-    </section>
-		
-    
-  
+<!-- Tech Stack -->
+<section id="stack" style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="fade-up">
+            <p class="section-label">// tech stack</p>
+            <h2 class="section-title">Technologies I work with</h2>
+            <p class="section-desc">From backend frameworks to DevOps tooling, here's my daily toolkit.</p>
+        </div>
+        <div class="tech-grid fade-up">
+            <div class="tech-category">Languages</div>
+            <div class="tech-card"><span class="tech-icon">&#9883;</span><span class="tech-name">PHP</span></div>
+            <div class="tech-card"><span class="tech-icon">JS</span><span class="tech-name">JavaScript</span></div>
+            <div class="tech-card"><span class="tech-icon">TS</span><span class="tech-name">TypeScript</span></div>
+            <div class="tech-card"><span class="tech-icon">&#128013;</span><span class="tech-name">Python</span></div>
+            <div class="tech-card"><span class="tech-icon">Go</span><span class="tech-name">Golang</span></div>
+            <div class="tech-card"><span class="tech-icon">&#128202;</span><span class="tech-name">SQL</span></div>
 
-  <!-- loader -->
-  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+            <div class="tech-category">Frameworks & Runtime</div>
+            <div class="tech-card"><span class="tech-icon">&#9830;</span><span class="tech-name">Laravel</span></div>
+            <div class="tech-card"><span class="tech-icon">&#9650;</span><span class="tech-name">AdonisJS</span></div>
+            <div class="tech-card"><span class="tech-icon">&#9881;</span><span class="tech-name">Node.js</span></div>
+            <div class="tech-card"><span class="tech-icon">Ex</span><span class="tech-name">Express.js</span></div>
+            <div class="tech-card"><span class="tech-icon">&#9651;</span><span class="tech-name">Vue.js</span></div>
 
+            <div class="tech-category">Databases & Caching</div>
+            <div class="tech-card"><span class="tech-icon">&#128024;</span><span class="tech-name">MySQL</span></div>
+            <div class="tech-card"><span class="tech-icon">&#128024;</span><span class="tech-name">PostgreSQL</span></div>
+            <div class="tech-card"><span class="tech-icon">&#127811;</span><span class="tech-name">MongoDB</span></div>
+            <div class="tech-card"><span class="tech-icon">&#9889;</span><span class="tech-name">Redis</span></div>
 
-  <script src="js/jquery.min.js"></script>
-  <script src="js/jquery-migrate-3.0.1.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/jquery.easing.1.3.js"></script>
-  <script src="js/jquery.waypoints.min.js"></script>
-  <script src="js/jquery.stellar.min.js"></script>
-  <script src="js/owl.carousel.min.js"></script>
-  <script src="js/jquery.magnific-popup.min.js"></script>
-  <script src="js/aos.js"></script>
-  <script src="js/jquery.animateNumber.min.js"></script>
-  <script src="js/scrollax.min.js"></script>
-  
-  <script src="js/main.js"></script>
-    
-  </body>
+            <div class="tech-category">DevOps & Tools</div>
+            <div class="tech-card"><span class="tech-icon">&#128051;</span><span class="tech-name">Docker</span></div>
+            <div class="tech-card"><span class="tech-icon">&#9881;</span><span class="tech-name">GitHub Actions</span></div>
+            <div class="tech-card"><span class="tech-icon">&#9881;</span><span class="tech-name">Nginx</span></div>
+            <div class="tech-card"><span class="tech-icon">&#128039;</span><span class="tech-name">Linux</span></div>
+            <div class="tech-card"><span class="tech-icon">&#10003;</span><span class="tech-name">Git</span></div>
+            <div class="tech-card"><span class="tech-icon">&#128232;</span><span class="tech-name">Postman</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+    <div class="container">
+        <div class="fade-up">
+            <p class="section-label">// experience</p>
+            <h2 class="section-title">Where I've worked</h2>
+            <p class="section-desc">My professional journey in software development.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item fade-up">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-role">Lead Backend Developer</div>
+                        <div class="timeline-company">PT YesDok Indonesia &mdash; Healthcare Platform</div>
+                    </div>
+                    <span class="timeline-period">2024 &mdash; Present</span>
+                </div>
+                <div class="timeline-desc">
+                    Architecting and leading backend development for a healthcare platform.
+                    Designing complex data pipelines, integrating payment gateways, and building
+                    insurance provider connectivity using AES-256-CBC and RSA encryption protocols.
+                    Working on Mandiri InHealth API integration and scalable system architecture.
+                </div>
+                <div class="timeline-tags">
+                    <span class="timeline-tag">Laravel</span>
+                    <span class="timeline-tag">Node.js</span>
+                    <span class="timeline-tag">PostgreSQL</span>
+                    <span class="timeline-tag">Redis</span>
+                    <span class="timeline-tag">Docker</span>
+                    <span class="timeline-tag">REST API</span>
+                </div>
+            </div>
+            <div class="timeline-item fade-up">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-role">Backend Developer</div>
+                        <div class="timeline-company">Freelance & Client Projects</div>
+                    </div>
+                    <span class="timeline-period">2022 &mdash; 2024</span>
+                </div>
+                <div class="timeline-desc">
+                    Built and delivered web applications for various clients including restaurant management systems,
+                    community complaint platforms, and healthcare-related applications.
+                    Focused on clean API design and reliable database architecture.
+                </div>
+                <div class="timeline-tags">
+                    <span class="timeline-tag">Laravel</span>
+                    <span class="timeline-tag">AdonisJS</span>
+                    <span class="timeline-tag">MySQL</span>
+                    <span class="timeline-tag">Vue.js</span>
+                    <span class="timeline-tag">REST API</span>
+                </div>
+            </div>
+            <div class="timeline-item fade-up">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-role">Computer Science</div>
+                        <div class="timeline-company">STTI NIIT I-Tech &mdash; Graduate</div>
+                    </div>
+                    <span class="timeline-period">2020 &mdash; 2024</span>
+                </div>
+                <div class="timeline-desc">
+                    Studied Computer Science with focus on software engineering, database systems,
+                    and web development. Arctic Code Vault Contributor on GitHub.
+                </div>
+                <div class="timeline-tags">
+                    <span class="timeline-tag">Computer Science</span>
+                    <span class="timeline-tag">Software Engineering</span>
+                    <span class="timeline-tag">Database Systems</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="fade-up">
+            <p class="section-label">// projects</p>
+            <h2 class="section-title">Selected work</h2>
+            <p class="section-desc">Some projects I've built and contributed to.</p>
+        </div>
+        <div class="project-grid">
+            <a href="https://github.com/iamfirmansyah/smart-attendance" target="_blank" class="project-card fade-up">
+                <div class="project-icon">&#128200;</div>
+                <div class="project-title">Smart Attendance System</div>
+                <div class="project-desc">IoT-based attendance system with RFID, QR Code, and Face Recognition. Built with real-time monitoring and multi-method verification.</div>
+                <div class="project-stack">
+                    <span>Laravel</span>
+                    <span>MySQL</span>
+                    <span>IoT</span>
+                    <span>Face API</span>
+                </div>
+            </a>
+            <a href="https://github.com/iamfirmansyah/RESTful-API-Nodejs-Sequelize" target="_blank" class="project-card fade-up">
+                <div class="project-icon">&#128268;</div>
+                <div class="project-title">RESTful API Node.js</div>
+                <div class="project-desc">Complete RESTful API built with Node.js and Sequelize ORM. Clean architecture with proper error handling and validation.</div>
+                <div class="project-stack">
+                    <span>Node.js</span>
+                    <span>Sequelize</span>
+                    <span>Express</span>
+                    <span>REST</span>
+                </div>
+            </a>
+            <a href="https://github.com/iamfirmansyah/go-implement-jwt" target="_blank" class="project-card fade-up">
+                <div class="project-icon">&#128272;</div>
+                <div class="project-title">Go JWT Implementation</div>
+                <div class="project-desc">JWT authentication implementation in Golang. Demonstrates secure token-based auth patterns for backend services.</div>
+                <div class="project-stack">
+                    <span>Golang</span>
+                    <span>JWT</span>
+                    <span>Auth</span>
+                </div>
+            </a>
+            <a href="https://github.com/iamfirmansyah/RESTapi-lumen" target="_blank" class="project-card fade-up">
+                <div class="project-icon">&#9889;</div>
+                <div class="project-title">REST API Lumen</div>
+                <div class="project-desc">Lightweight REST API built with Laravel Lumen for high-performance microservices.</div>
+                <div class="project-stack">
+                    <span>Lumen</span>
+                    <span>PHP</span>
+                    <span>REST</span>
+                </div>
+            </a>
+            <a href="https://github.com/iamfirmansyah/Pengaduan-Masyarakat" target="_blank" class="project-card fade-up">
+                <div class="project-icon">&#128227;</div>
+                <div class="project-title">Pengaduan Masyarakat</div>
+                <div class="project-desc">Community complaint management platform with role-based access, report tracking, and admin dashboard.</div>
+                <div class="project-stack">
+                    <span>Laravel</span>
+                    <span>MySQL</span>
+                    <span>Bootstrap</span>
+                </div>
+            </a>
+            <a href="https://github.com/iamfirmansyah/go-mini-project" target="_blank" class="project-card fade-up">
+                <div class="project-icon">&#128640;</div>
+                <div class="project-title">Go Mini Project</div>
+                <div class="project-desc">Golang project demonstrating clean architecture, middleware patterns, and database integration.</div>
+                <div class="project-stack">
+                    <span>Golang</span>
+                    <span>Clean Arch</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <div class="container">
+        <div class="fade-up">
+            <p class="section-label">// contact</p>
+            <h2 class="section-title">Let's work together</h2>
+            <p class="section-desc">Feel free to reach out for collaborations, projects, or just to say hello.</p>
+        </div>
+        <div class="contact-grid fade-up">
+            <a href="mailto:imamfirmansyah724@gmail.com" class="contact-card">
+                <div class="contact-icon">&#9993;</div>
+                <div>
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value">imamfirmansyah724@gmail.com</div>
+                </div>
+            </a>
+            <a href="https://github.com/iamfirmansyah" target="_blank" class="contact-card">
+                <div class="contact-icon">&#128187;</div>
+                <div>
+                    <div class="contact-label">GitHub</div>
+                    <div class="contact-value">iamfirmansyah</div>
+                </div>
+            </a>
+            <a href="https://linkedin.com/in/imamfirmansyah" target="_blank" class="contact-card">
+                <div class="contact-icon">&#128101;</div>
+                <div>
+                    <div class="contact-label">LinkedIn</div>
+                    <div class="contact-value">Imam Firmansyah</div>
+                </div>
+            </a>
+            <a href="https://instagram.com/imfrm_" target="_blank" class="contact-card">
+                <div class="contact-icon">&#128247;</div>
+                <div>
+                    <div class="contact-label">Instagram</div>
+                    <div class="contact-value">@imfrm_</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#stack">Stack</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p>&copy; 2025 Imam Firmansyah. Built with purpose.</p>
+    </div>
+</footer>
+
+<script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    function toggleMenu() {
+        document.getElementById('mobileMenu').classList.toggle('active');
+    }
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
 </html>
