@@ -6,46 +6,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    @page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+    @page { size: A4; margin: 14mm 16mm; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Inter, Arial, sans-serif; color: #1f2933; font-size: 9.6pt; line-height: 1.45; background: #fff; }
-    .page { max-width: 190mm; margin: 0 auto; }
-    @media screen { body { background: #eef1f5; } .page { background: #fff; padding: 14mm; margin: 24px auto; box-shadow: 0 6px 30px rgba(0,0,0,.08); } }
+    body { font-family: Newsreader, Georgia, serif; color: #1f1d19; font-size: 10.4pt; line-height: 1.42; background: #fff; }
+    .page { max-width: 178mm; margin: 0 auto; }
+    @media screen { body { background: #ece8de; } .page { background: #fff; padding: 16mm; margin: 24px auto; box-shadow: 0 2px 14px rgba(0,0,0,.08); } }
     a { color: inherit; text-decoration: none; }
-    .accent { color: #0f766e; }
+    .mono { font-family: 'IBM Plex Mono', Menlo, monospace; }
 
-    header { border-bottom: 2px solid #0f766e; padding-bottom: 9px; margin-bottom: 10px; }
-    h1 { font-size: 21pt; font-weight: 800; letter-spacing: -.01em; color: #0b1220; }
-    .title { font-size: 11pt; font-weight: 600; color: #0f766e; margin-top: 1px; }
-    .contact { margin-top: 6px; font-size: 8.8pt; color: #3e4c59; }
-    .contact span + span::before { content: " · "; color: #9aa5b1; }
+    header { margin-bottom: 8px; }
+    h1 { font-size: 24pt; font-weight: 500; letter-spacing: -.01em; line-height: 1.1; }
+    .title { font-size: 11.5pt; font-style: italic; color: #a8431c; margin-top: 2px; }
+    .contact { margin-top: 6px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 7.9pt; color: #5e5a51; }
+    .contact span + span::before { content: "  /  "; color: #b9b2a3; }
 
-    h2 { font-size: 9.6pt; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #0f766e; margin: 11px 0 5px; padding-bottom: 2px; border-bottom: 1px solid #d9e2ec; }
+    h2 { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 8pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #5e5a51; margin: 12px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #d9d2c3; }
     p { margin-bottom: 4px; }
-    ul { margin: 3px 0 0 14px; }
+    ul { margin: 3px 0 0 13px; }
     li { margin-bottom: 2.5px; }
-    li::marker { color: #0f766e; }
+    li::marker { content: '– '; color: #8d877a; }
 
     .role { margin-top: 7px; break-inside: avoid; }
     .role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-    .role-title { font-weight: 700; font-size: 10.2pt; color: #0b1220; }
-    .role-org { font-weight: 600; color: #3e4c59; }
-    .when { font-size: 8.8pt; color: #52606d; white-space: nowrap; }
-    .context { font-size: 8.8pt; color: #616e7c; font-style: italic; margin-top: 1px; }
-    b { font-weight: 650; color: #0b1220; }
+    .role-title { font-weight: 600; font-size: 11pt; }
+    .role-org { font-style: italic; color: #5e5a51; }
+    .when { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 8pt; color: #8d877a; white-space: nowrap; }
+    .context { font-size: 9.6pt; color: #5e5a51; margin-top: 1px; }
+    b { font-weight: 600; }
 
-    .skills { display: grid; grid-template-columns: 34mm 1fr; gap: 3px 10px; }
-    .skills dt { font-weight: 700; color: #0b1220; }
-    .skills dd { color: #323f4b; }
-    .note { font-size: 8.6pt; color: #616e7c; }
+    .skills { display: grid; grid-template-columns: 32mm 1fr; gap: 3px 10px; }
+    .skills dt { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 8pt; color: #8d877a; padding-top: 2px; }
+    .skills dd { color: #1f1d19; }
+    .note { font-size: 9.2pt; color: #5e5a51; font-style: italic; }
 
     .proj { margin-top: 5px; break-inside: avoid; }
     .proj-head { display: flex; justify-content: space-between; gap: 10px; }
-    .proj-name { font-weight: 700; color: #0b1220; }
-    .proj-link { font-size: 8.6pt; color: #0f766e; white-space: nowrap; }
-  </style>
+    .proj-name { font-weight: 600; }
+    .proj-link { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 7.9pt; color: #a8431c; white-space: nowrap; }
+</style>
 </head>
 <body>
 <div class="page">
@@ -105,21 +105,25 @@
     <div>Built a mobile-first PWA for budgeting, wealth tracking and action plans with per-user data scoping and a verify-then-deploy pipeline. Next.js, MongoDB, Vercel.</div>
   </div>
   <div class="proj">
+    <div class="proj-head"><span class="proj-name">Gold (XAUUSD) trading analytics &amp; assistant</span><span class="proj-link">private</span></div>
+    <div>Built a 24/7 forex analytics system: a Python engine on M5 candles, LLM analysis via the Claude API, execution through a MetaTrader 5 EA, SQLite decision logs and Telegram alerts. Risk limits are enforced in code, outside the model.</div>
+  </div>
+  <div class="proj">
     <div class="proj-head"><span class="proj-name">Trades API in Spring Boot and Quarkus</span><a class="proj-link" href="https://github.com/iamfirmansyah">github.com/iamfirmansyah</a></div>
     <div>The same REST API (JPA, Bean Validation, 201/400/404/405 semantics) in two Java frameworks with integration tests (MockMvc, RestAssured).</div>
   </div>
 
   <h2>Skills</h2>
   <dl class="skills">
-    <dt>Languages</dt><dd>PHP, TypeScript, JavaScript, Go, SQL, Java</dd>
+    <dt>Languages</dt><dd>PHP, TypeScript, JavaScript, Go, SQL, Python, Java</dd>
     <dt>Backend</dt><dd>Laravel, Lumen, Hono (Bun), NestJS, Node.js/Express, Next.js, Spring Boot, Quarkus; REST API design, API gateway, modular monolith</dd>
     <dt>Data &amp; messaging</dt><dd>MySQL, PostgreSQL, MongoDB, Redis/Valkey, Drizzle ORM, BullMQ, Laravel Queue, outbox pattern, Kafka</dd>
     <dt>Realtime &amp; security</dt><dd>Socket.IO, WebRTC (LiveKit), HMAC-SHA512, AES-256-CBC, RSA, JWT/session auth</dd>
     <dt>Infra &amp; ops</dt><dd>Linux, Nginx, Docker, GitHub Actions, Vercel, Sentry, SSL/certbot, AWS, Kubernetes, ArgoCD, Datadog</dd>
-    <dt>AI-native</dt><dd>Claude Code, agentic workflows, MCP, AI-assisted code review</dd>
+    <dt>AI-native</dt><dd>Claude Code, agentic workflows, MCP, Claude API (LLM integration), AI-assisted code review</dd>
     <dt>Practices</dt><dd>ADRs, strangler migration, code review, incident response, requirements &amp; specs, stakeholder management</dd>
   </dl>
-  <p class="note" style="margin-top:4px">Production experience: everything above except Java, Spring Boot, Quarkus, Kafka, AWS, Kubernetes, ArgoCD and Datadog, which I use in hands-on projects and am actively deepening.</p>
+  <p class="note" style="margin-top:4px">Production experience: everything above except Python, Java, Spring Boot, Quarkus, Kafka, AWS, Kubernetes, ArgoCD and Datadog, which I use in hands-on projects and am actively deepening.</p>
 
   <h2>Education</h2>
   <div class="role-head">
