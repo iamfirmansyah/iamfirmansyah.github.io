@@ -3,224 +3,490 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Imam Firmansyah — backend engineer</title>
-  <meta name="description" content="Imam Firmansyah, Lead Backend Engineer in Bogor, Indonesia. Seven years building telemedicine, insurance and payment systems.">
-  <meta property="og:title" content="Imam Firmansyah — backend engineer">
-  <meta property="og:description" content="Seven years building telemedicine, insurance and payment systems in Indonesia.">
+  <title>Imam Firmansyah · Lead Backend Engineer</title>
+  <meta name="description" content="Lead Backend Engineer, 7 years. Telemedicine, insurance and payment systems in Indonesia: API gateway to modular monolith, secure partner integrations, team lead. Available January 2027.">
+  <meta property="og:title" content="Imam Firmansyah · Lead Backend Engineer">
+  <meta property="og:description" content="Telemedicine, insurance & payment systems. API gateway → modular monolith. Available January 2027.">
+  <meta property="og:image" content="https://iamfirmansyah.github.io/images/imam-2026.jpg">
   <meta property="og:url" content="https://iamfirmansyah.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #f5f2ea;
-      --ink: #1f1d19;
-      --soft: #5e5a51;
-      --faint: #8d877a;
-      --rule: #d9d2c3;
-      --accent: #a8431c;
-      --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-      --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+      --bg: #fbfaf6; --surface: #ffffff; --ink: #15201a; --soft: #4b5750; --faint: #7d877f;
+      --line: #e4e1d8; --green: #1f5d3a; --green-2: #2f7a4d; --green-soft: #e9f1ea; --amber: #b7791f;
+      --head: 'Fraunces', Lora, Georgia, serif; --body: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      --r: 14px;
     }
-    @media (prefers-color-scheme: dark) {
-      :root { --paper: #1b1a17; --ink: #ece7dc; --soft: #b5ae9f; --faint: #8a8476; --rule: #39362f; --accent: #e07a4f; }
-    }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0; background: var(--paper); color: var(--ink);
-      font-family: var(--serif); font-size: 19px; line-height: 1.6;
-      font-optical-sizing: auto; -webkit-font-smoothing: antialiased;
-    }
-    main { max-width: 720px; margin: 0 auto; padding: 72px 24px 96px; }
-    a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-    a:hover { color: var(--accent); text-decoration-color: currentColor; }
-    p { margin: 0 0 1em; }
-    .meta, .small { font-family: var(--mono); font-size: 13px; line-height: 1.55; color: var(--faint); letter-spacing: .01em; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+    .mono { font-family: var(--mono); }
+    h1, h2, h3 { font-family: var(--head); font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
 
-    /* header */
-    .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 56px; }
-    .top nav { display: flex; gap: 18px; }
-    .top nav a { text-decoration: none; }
-    .top nav a:hover { text-decoration: underline; }
-    .who { display: flex; gap: 24px; align-items: center; margin-bottom: 18px; }
-    .who img { width: 104px; height: 104px; object-fit: cover; border-radius: 6px; filter: saturate(.85); flex: none; }
-    .who h1 { margin: 0; }
-    @media (max-width: 620px) { .who img { width: 76px; height: 76px; } }
-    h1 { font-size: 46px; line-height: 1.1; font-weight: 500; letter-spacing: -.01em; margin: 0 0 18px; }
-    .intro { font-size: 22px; line-height: 1.5; color: var(--ink); }
-    .intro em { color: var(--accent); font-style: italic; }
-    .status { display: inline-block; margin-top: 8px; padding: 3px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    /* top bar */
+    .bar { border-bottom: 1px solid var(--line); background: rgba(251, 250, 246, .92); position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.2) blur(6px); }
+    .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .brand { font-family: var(--head); font-weight: 700; font-size: 19px; text-decoration: none; }
+    .brand span { color: var(--green-2); }
+    .menu { display: flex; gap: 24px; font-size: 14.5px; }
+    .menu a { text-decoration: none; color: var(--soft); }
+    .menu a:hover { color: var(--green); }
+    @media (max-width: 820px) { .menu { display: none; } }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-radius: 10px; padding: 11px 18px; border: 1px solid var(--line); background: var(--surface); transition: border-color .15s, background .15s; }
+    .btn:hover { border-color: var(--green); }
+    .btn.solid { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn.solid:hover { background: var(--green-2); }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* hero */
+    .hero { padding: 64px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: start; }
+    .avail { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--green); background: var(--green-soft); padding: 6px 12px; border-radius: 999px; }
+    .avail i { width: 8px; height: 8px; border-radius: 50%; background: var(--green-2); }
+    .hero h1 { font-size: clamp(40px, 5.6vw, 62px); margin: 18px 0 8px; }
+    .role { font-size: 19px; font-weight: 600; color: var(--green); margin-bottom: 18px; }
+    .pitch { font-size: 18.5px; color: var(--soft); max-width: 600px; }
+    .pitch b { color: var(--ink); font-weight: 600; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+    /* recruiter card */
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+    .quick { padding: 0; overflow: hidden; }
+    .quick-top { display: flex; gap: 16px; align-items: center; padding: 20px 22px; border-bottom: 1px solid var(--line); }
+    .quick-top img { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; }
+    .quick-top b { display: block; font-size: 16px; }
+    .quick-top span { font-size: 13.5px; color: var(--faint); }
+    .quick dl { padding: 8px 22px 6px; }
+    .quick dl div { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+    .quick dl div:last-child { border-bottom: 0; }
+    .quick dt { color: var(--faint); }
+    .quick dd { font-weight: 500; }
+    .quick-foot { display: flex; gap: 8px; padding: 14px 22px 18px; }
+    .quick-foot .btn { flex: 1; justify-content: center; }
+    .quick-label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--green); padding: 14px 22px 0; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    /* numbers */
+    .numbers { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
+    .numbers .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .num { padding: 26px 20px; border-left: 1px solid var(--line); }
+    .num:first-child { border-left: 0; padding-left: 0; }
+    .num b { font-family: var(--head); font-size: 36px; font-weight: 600; color: var(--green); display: block; line-height: 1.1; }
+    .num span { font-size: 14px; color: var(--soft); }
+    @media (max-width: 760px) { .numbers .wrap { grid-template-columns: repeat(2, 1fr); } .num { border-left: 0; padding-left: 0; } }
 
     /* sections */
-    section { margin-top: 64px; }
-    h2 {
-      font-family: var(--mono); font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .12em;
-      color: var(--soft); margin: 0 0 22px; padding-bottom: 8px; border-bottom: 1px solid var(--rule);
-    }
-    h3 { font-size: 21px; font-weight: 600; line-height: 1.3; margin: 0; }
+    section.sec { padding: 80px 0 24px; }
+    .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--green-2); margin-bottom: 8px; }
+    .sec h2 { font-size: clamp(28px, 3.4vw, 38px); margin-bottom: 10px; }
+    .sec .intro { color: var(--soft); max-width: 680px; margin-bottom: 34px; }
 
-    /* rows with a date gutter */
-    .row { display: grid; grid-template-columns: 128px 1fr; gap: 0 24px; margin-bottom: 30px; }
-    .row .when { font-family: var(--mono); font-size: 13px; color: var(--faint); padding-top: 5px; }
-    .row .org { color: var(--soft); font-style: italic; margin-bottom: 6px; }
-    .row ul { margin: 8px 0 0; padding-left: 18px; }
-    .row li { margin-bottom: 6px; }
-    .row li::marker { content: '– '; color: var(--faint); }
-    @media (max-width: 620px) {
-      body { font-size: 18px; }
-      main { padding-top: 40px; }
-      h1 { font-size: 36px; }
-      .intro { font-size: 20px; }
-      .row { grid-template-columns: 1fr; }
-      .row .when { padding: 0 0 2px; }
-    }
+    /* case studies */
+    .case { display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px; padding: 30px; margin-bottom: 22px; }
+    .case h3 { font-size: 24px; margin-bottom: 10px; }
+    .case p { color: var(--soft); margin-bottom: 12px; }
+    .case ul { list-style: none; margin: 8px 0 14px; }
+    .case li { padding-left: 22px; position: relative; margin-bottom: 7px; color: var(--ink); font-size: 15.5px; }
+    .case li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 10px; height: 2px; background: var(--green-2); }
+    .case .stack { font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
+    .diagram { background: #f6f5f0; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram figcaption { font-size: 12.5px; color: var(--faint); margin-top: 8px; text-align: center; }
+    @media (max-width: 900px) { .case { grid-template-columns: 1fr; padding: 22px; } }
 
-    .project { margin-bottom: 30px; }
-    .project .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-    .project p { margin: 6px 0 4px; }
-    .stack { font-family: var(--mono); font-size: 13px; color: var(--faint); }
+    /* experience */
+    .exp { display: grid; grid-template-columns: 180px 1fr; gap: 28px; padding: 26px 0; border-top: 1px solid var(--line); }
+    .exp:first-of-type { border-top: 0; }
+    .exp .when { font-family: var(--mono); font-size: 13px; color: var(--faint); padding-top: 6px; }
+    .exp h3 { font-size: 22px; }
+    .exp .org { color: var(--green); font-weight: 600; margin: 2px 0 10px; }
+    .exp ul { padding-left: 18px; color: var(--soft); }
+    .exp li { margin-bottom: 6px; }
+    .exp li b { color: var(--ink); font-weight: 600; }
+    @media (max-width: 760px) { .exp { grid-template-columns: 1fr; gap: 4px; } }
 
-    dl.kit { margin: 0; }
-    dl.kit div { display: grid; grid-template-columns: 128px 1fr; gap: 0 24px; padding: 10px 0; border-bottom: 1px dashed var(--rule); }
-    dl.kit div:last-child { border-bottom: 0; }
-    dl.kit dt { font-family: var(--mono); font-size: 13px; color: var(--faint); padding-top: 4px; }
-    dl.kit dd { margin: 0; }
-    @media (max-width: 620px) { dl.kit div { grid-template-columns: 1fr; } }
+    /* projects */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    @media (max-width: 820px) { .projects { grid-template-columns: 1fr; } }
+    .proj { padding: 24px; display: flex; flex-direction: column; text-decoration: none; transition: border-color .15s, transform .15s; }
+    a.proj:hover { border-color: var(--green-2); transform: translateY(-2px); }
+    .proj .tagline { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
+    .proj h3 { font-size: 21px; margin-bottom: 8px; }
+    .proj p { color: var(--soft); font-size: 15.5px; flex: 1; }
+    .proj .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .proj .tech { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+    .proj .go { font-size: 13.5px; font-weight: 600; color: var(--green); white-space: nowrap; }
 
-    .now { border-left: 2px solid var(--accent); padding: 2px 0 2px 18px; }
-    footer { margin-top: 80px; padding-top: 16px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    /* skills */
+    .skill-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+    .skill-table th, .skill-table td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15px; }
+    .skill-table tr:last-child td { border-bottom: 0; }
+    .skill-table th { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); font-weight: 500; background: #f6f5f0; }
+    .skill-table td:first-child { font-weight: 600; width: 22%; }
+    .skill-table td.learn { color: var(--soft); }
+    @media (max-width: 760px) { .skill-table, .skill-table tbody, .skill-table tr, .skill-table td { display: block; width: 100% !important; } .skill-table thead { display: none; } .skill-table td.learn::before { content: 'Hands-on / learning: '; color: var(--faint); } }
+
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+    .principles .card { padding: 22px; }
+    .principles h3 { font-size: 18px; margin-bottom: 6px; }
+    .principles p { color: var(--soft); font-size: 15px; }
+    @media (max-width: 820px) { .principles { grid-template-columns: 1fr; } }
+
+    /* contact */
+    .contact { margin: 80px 0 0; padding: 56px 0; background: var(--green); color: #eef6f0; }
+    .contact h2 { font-size: clamp(30px, 4vw, 44px); color: #fff; margin-bottom: 10px; }
+    .contact p { color: #cfe3d5; max-width: 620px; }
+    .contact .cta .btn { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .35); }
+    .contact .cta .btn.solid { background: #fff; color: var(--green); border-color: #fff; }
+    footer { padding: 22px 0 36px; font-size: 13.5px; color: var(--faint); }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    @media print { .bar, .cta, .contact .cta { display: none; } body { background: #fff; } }
   </style>
 </head>
 <body>
-<main>
-  <div class="top">
-    <span class="meta">iamfirmansyah.github.io</span>
-    <nav class="meta">
-      <a href="#work">Work</a>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="#">imam<span>.</span>firmansyah</a>
+    <nav class="menu">
+      <a href="#work">Case studies</a>
+      <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
-      <a href="#toolkit">Toolkit</a>
-      <a href="Imam-Firmansyah-CV.pdf">CV (PDF)</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <a class="btn solid" href="Imam-Firmansyah-CV.pdf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>CV (PDF)</a>
   </div>
+</div>
 
-  <header>
-    <div class="who">
-      <img src="images/imam-2026.jpg" alt="Portrait of Imam Firmansyah" width="104" height="104">
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="avail"><i></i>Open to work · available January 2027</span>
       <h1>Imam Firmansyah</h1>
-    </div>
-    <p class="intro">I'm a backend engineer in Bogor, Indonesia. For the past five years I've been building <em>YesDok</em>, a telemedicine platform: the APIs, the integrations with insurers and payment gateways, and lately the move from a pile of services to one well-structured codebase. I also lead the team that ships it.</p>
-    <p>Before that I spent two years on the other side of the API, writing Vue.js frontends and full-stack Laravel apps. That's still useful: I like backends that are pleasant to consume.</p>
-    <p class="meta status">Looking for a Senior / Lead Backend role · Jakarta hybrid or remote · from January 2027</p>
-  </header>
-
-  <section id="work">
-    <h2>Work</h2>
-
-    <div class="row">
-      <div class="when">2021 — now</div>
-      <div>
-        <h3>Lead Backend Developer</h3>
-        <div class="org"><a href="https://yesdok.com">PT YesDok Indonesia</a>, telemedicine · joined as Backend Developer</div>
-        <p>YesDok connects patients with doctors by video and chat, works with insurers so consultations can be covered, and sends prescriptions to pharmacies for delivery. Nearly 500K users and 6,000+ doctors by the company's count.</p>
-        <ul>
-          <li>Designed and built our API Gateway v4: about 450 routes in front of roughly 15 services.</li>
-          <li>Noticed those services all shared one MySQL database, so in practice we had a distributed monolith. Helped move to V5, a modular monolith on Bun, Hono and TypeScript, migrated wave by wave so mobile apps and partners kept working. I maintain it now: API, Socket.IO realtime, a BullMQ worker on Valkey, LiveKit video.</li>
-          <li>Own the third-party integrations: Mandiri InHealth (FitAja), IFG ONE, DOKU, Midtrans, K24 and OneSignal. Health and insurance data travels with HMAC-SHA512 signatures and AES-256-CBC + RSA encryption.</li>
-          <li>Led the recovery when we were hit by ransomware. Day to day: Nginx, SSL renewals, Sentry, and the occasional stuck queue worker.</li>
-          <li>Led three backend engineers, including their performance reviews. Today I coordinate six developers across backend, web and QA.</li>
-          <li>We don't have a PM or BA, so I do that part too: talking to partners, writing specs, ordering the backlog, and reading contracts before they're signed (I once caught billing and tax problems that way).</li>
-        </ul>
+      <div class="role">Lead Backend Engineer · Healthtech, insurance &amp; payments</div>
+      <p class="pitch">I've spent <b>7 years</b> building software, the last 5+ as the backend engineer behind <b>YesDok</b>, an Indonesian telemedicine platform. I design APIs and architecture, own the integrations with <b>insurers and payment gateways</b>, keep production running, and lead a <b>team of 6</b> while covering product and business analysis.</p>
+      <div class="cta">
+        <a class="btn solid" href="mailto:imamfirmansyah724@gmail.com">Email me</a>
+        <a class="btn" href="https://linkedin.com/in/iam-fireman" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/iamfirmansyah" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
 
-    <div class="row">
-      <div class="when">2020 — 2021</div>
-      <div>
-        <h3>Full Stack Developer</h3>
-        <div class="org">Inovasi Alfatih Maulana</div>
-        <p>Client web apps from database to UI with Laravel and Vue.js.</p>
+    <aside class="card quick" aria-label="Summary for recruiters">
+      <div class="quick-label">For recruiters · 30-second summary</div>
+      <div class="quick-top">
+        <img src="images/imam-2026.jpg" alt="Imam Firmansyah" width="76" height="76">
+        <div><b>Imam Firmansyah</b><span>Bogor, West Java, Indonesia</span></div>
+      </div>
+      <dl>
+        <div><dt>Looking for</dt><dd>Senior / Lead Backend Engineer</dd></div>
+        <div><dt>Experience</dt><dd>7 years (5+ at YesDok, promoted to Lead)</dd></div>
+        <div><dt>Work setup</dt><dd>Jakarta hybrid or remote, incl. international</dd></div>
+        <div><dt>Available</dt><dd>January 2027</dd></div>
+        <div><dt>Strongest in</dt><dd>API &amp; architecture, partner integrations, team lead</dd></div>
+        <div><dt>Main stack</dt><dd>PHP/Laravel, TypeScript (Bun, NestJS), Go, MySQL, PostgreSQL, Redis</dd></div>
+        <div><dt>Education</dt><dd>B.Sc. Computer Science, STTI NIIT I-Tech (2024)</dd></div>
+      </dl>
+      <div class="quick-foot">
+        <a class="btn solid" href="Imam-Firmansyah-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        <a class="btn" href="mailto:imamfirmansyah724@gmail.com">Contact</a>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<div class="numbers">
+  <div class="wrap">
+    <div class="num"><b>~450</b><span>routes in the API gateway I designed, across ~15 services</span></div>
+    <div class="num"><b>6+</b><span>partner integrations: insurers, payment gateways, pharmacy</span></div>
+    <div class="num"><b>6</b><span>developers I coordinate across backend, web and QA</span></div>
+    <div class="num"><b>~500K</b><span>users on the platform I build (company figure)</span></div>
+  </div>
+</div>
+
+<main>
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="kicker">Case studies</div>
+      <h2>Problems I've owned in production</h2>
+      <p class="intro">The short version of what I'd talk about in a technical interview. Happy to go deeper on any of them.</p>
+
+      <article class="card case">
+        <div>
+          <h3>From an API gateway to a modular monolith</h3>
+          <p>I designed YesDok's API Gateway v4 to put ~15 services behind one front door. Over time it became clear the services all read and wrote the same MySQL database: we had a distributed monolith, with the cost of microservices and none of the isolation.</p>
+          <ul>
+            <li>Moved to <b>V5</b>, one modular monolith on Bun, Hono and TypeScript, where each module owns its tables.</li>
+            <li>Migrated route by route in strangler waves, with an ADR per decision, so mobile apps and partners kept their URLs.</li>
+            <li>Split runtime by job: API, realtime (Socket.IO) and a BullMQ worker on Valkey for the outbox, timers and PDFs.</li>
+          </ul>
+          <div class="stack">Bun · Hono · TypeScript · Drizzle · MySQL · BullMQ · Valkey · Socket.IO · LiveKit · Sentry</div>
+        </div>
+        <figure class="diagram">
+          <svg viewBox="0 0 520 330" role="img" aria-label="Before: API gateway in front of many services sharing one database. After: one modular monolith with API, realtime and worker apps.">
+            <style>
+              .t{font:600 12px 'Plus Jakarta Sans',Inter,sans-serif;fill:#15201a}
+              .s{font:500 10.5px 'JetBrains Mono',monospace;fill:#7d877f}
+              .h{font:700 11px 'JetBrains Mono',monospace;fill:#2f7a4d;letter-spacing:.06em}
+              .bad{font:600 10.5px 'Plus Jakarta Sans',Inter,sans-serif;fill:#b7791f}
+            </style>
+            <text x="10" y="18" class="h">BEFORE · V4</text>
+            <rect x="10" y="28" width="230" height="30" rx="7" fill="#fff" stroke="#c9c5b9"/>
+            <text x="125" y="47" text-anchor="middle" class="t">API Gateway v4 · ~450 routes</text>
+            <g fill="#fff" stroke="#c9c5b9">
+              <rect x="10" y="80" width="50" height="26" rx="6"/><rect x="70" y="80" width="50" height="26" rx="6"/><rect x="130" y="80" width="50" height="26" rx="6"/><rect x="190" y="80" width="50" height="26" rx="6"/>
+            </g>
+            <text x="125" y="122" text-anchor="middle" class="s">~15 services</text>
+            <g stroke="#c9c5b9"><line x1="35" y1="58" x2="35" y2="80"/><line x1="95" y1="58" x2="95" y2="80"/><line x1="155" y1="58" x2="155" y2="80"/><line x1="215" y1="58" x2="215" y2="80"/></g>
+            <g stroke="#b7791f" stroke-dasharray="3 3"><line x1="35" y1="106" x2="110" y2="160"/><line x1="95" y1="106" x2="118" y2="160"/><line x1="155" y1="106" x2="132" y2="160"/><line x1="215" y1="106" x2="140" y2="160"/></g>
+            <rect x="70" y="160" width="110" height="34" rx="8" fill="#fbf3e4" stroke="#b7791f"/>
+            <text x="125" y="181" text-anchor="middle" class="t">one shared MySQL</text>
+            <text x="125" y="214" text-anchor="middle" class="bad">68–88% table overlap → distributed monolith</text>
+
+            <line x1="262" y1="20" x2="262" y2="310" stroke="#e4e1d8"/>
+
+            <text x="282" y="18" class="h">AFTER · V5</text>
+            <rect x="282" y="28" width="228" height="30" rx="7" fill="#fff" stroke="#c9c5b9"/>
+            <text x="396" y="47" text-anchor="middle" class="t">nginx · same URLs for clients</text>
+            <line x1="396" y1="58" x2="396" y2="76" stroke="#2f7a4d"/>
+            <rect x="282" y="76" width="228" height="150" rx="10" fill="#e9f1ea" stroke="#2f7a4d"/>
+            <text x="294" y="94" class="h">MODULAR MONOLITH</text>
+            <g fill="#fff" stroke="#2f7a4d">
+              <rect x="294" y="104" width="64" height="40" rx="6"/><rect x="364" y="104" width="64" height="40" rx="6"/><rect x="434" y="104" width="64" height="40" rx="6"/>
+            </g>
+            <text x="326" y="121" text-anchor="middle" class="t">api</text><text x="326" y="136" text-anchor="middle" class="s">Hono</text>
+            <text x="396" y="121" text-anchor="middle" class="t">realtime</text><text x="396" y="136" text-anchor="middle" class="s">Socket.IO</text>
+            <text x="466" y="121" text-anchor="middle" class="t">worker</text><text x="466" y="136" text-anchor="middle" class="s">BullMQ</text>
+            <text x="294" y="166" class="s">modules own their tables:</text>
+            <text x="294" y="182" class="s">routes → service → repo</text>
+            <text x="294" y="206" class="s">pkgs: auth · billing · db · obs</text>
+            <rect x="300" y="250" width="90" height="30" rx="7" fill="#fff" stroke="#c9c5b9"/><text x="345" y="269" text-anchor="middle" class="t">MySQL</text>
+            <rect x="404" y="250" width="90" height="30" rx="7" fill="#fff" stroke="#c9c5b9"/><text x="449" y="269" text-anchor="middle" class="t">Valkey</text>
+            <g stroke="#2f7a4d"><line x1="345" y1="226" x2="345" y2="250"/><line x1="449" y1="226" x2="449" y2="250"/></g>
+            <text x="396" y="304" text-anchor="middle" class="s">migrated in strangler waves W0 → W4</text>
+          </svg>
+          <figcaption>Simplified. Legacy V2–V4 endpoints keep working while routes move to V5.</figcaption>
+        </figure>
+      </article>
+
+      <article class="card case">
+        <div>
+          <h3>Integrations where data must not leak</h3>
+          <p>Telemedicine only works if insurers, payment gateways and pharmacies trust you with patient and money data. I own these integrations end to end, from reading the partner's spec to handling their callbacks in production.</p>
+          <ul>
+            <li>Insurance: <b>Mandiri InHealth (FitAja)</b> and <b>IFG ONE</b>. Payments: <b>DOKU</b> and <b>Midtrans</b>. Pharmacy: <b>K24</b>. Notifications: <b>OneSignal</b>.</li>
+            <li>Requests signed with <b>HMAC-SHA512</b>; payloads protected with hybrid encryption (<b>AES-256-CBC</b> for data, <b>RSA</b> for the key).</li>
+            <li>Also the business side: requirements with partners, and reading the contract before it's signed. I once flagged billing and tax problems that way.</li>
+          </ul>
+          <div class="stack">Laravel · TypeScript · HMAC-SHA512 · AES-256-CBC · RSA · webhooks</div>
+        </div>
+        <figure class="diagram">
+          <svg viewBox="0 0 520 300" role="img" aria-label="Request flow: payload encrypted with a one-time AES key, the key encrypted with the partner's RSA public key, the request signed with HMAC-SHA512, then verified and decrypted by the partner.">
+            <style>
+              .t{font:600 12px 'Plus Jakarta Sans',Inter,sans-serif;fill:#15201a}
+              .s{font:500 10.5px 'JetBrains Mono',monospace;fill:#7d877f}
+              .h{font:700 11px 'JetBrains Mono',monospace;fill:#2f7a4d;letter-spacing:.06em}
+            </style>
+            <text x="10" y="18" class="h">ONE PARTNER REQUEST</text>
+            <rect x="10" y="34" width="150" height="230" rx="10" fill="#e9f1ea" stroke="#2f7a4d"/>
+            <text x="85" y="56" text-anchor="middle" class="t">YesDok backend</text>
+            <g fill="#fff" stroke="#2f7a4d">
+              <rect x="24" y="72" width="122" height="38" rx="6"/><rect x="24" y="122" width="122" height="38" rx="6"/><rect x="24" y="172" width="122" height="38" rx="6"/>
+            </g>
+            <text x="85" y="89" text-anchor="middle" class="t">1 · encrypt data</text><text x="85" y="103" text-anchor="middle" class="s">AES-256-CBC</text>
+            <text x="85" y="139" text-anchor="middle" class="t">2 · wrap the key</text><text x="85" y="153" text-anchor="middle" class="s">RSA public key</text>
+            <text x="85" y="189" text-anchor="middle" class="t">3 · sign request</text><text x="85" y="203" text-anchor="middle" class="s">HMAC-SHA512</text>
+            <text x="85" y="244" text-anchor="middle" class="s">retry · log · alert</text>
+
+            <line x1="160" y1="150" x2="350" y2="150" stroke="#15201a" stroke-width="1.4" marker-end="url(#a)"/>
+            <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15201a"/></marker></defs>
+            <text x="255" y="138" text-anchor="middle" class="s">HTTPS</text>
+            <text x="255" y="170" text-anchor="middle" class="s">encrypted data + signature</text>
+
+            <rect x="352" y="34" width="158" height="230" rx="10" fill="#fff" stroke="#c9c5b9"/>
+            <text x="431" y="56" text-anchor="middle" class="t">Partner</text>
+            <text x="431" y="74" text-anchor="middle" class="s">insurer / payment / pharmacy</text>
+            <g fill="#f6f5f0" stroke="#c9c5b9">
+              <rect x="366" y="92" width="130" height="34" rx="6"/><rect x="366" y="136" width="130" height="34" rx="6"/><rect x="366" y="180" width="130" height="34" rx="6"/>
+            </g>
+            <text x="431" y="114" text-anchor="middle" class="t">verify signature</text>
+            <text x="431" y="158" text-anchor="middle" class="t">unwrap key (RSA)</text>
+            <text x="431" y="202" text-anchor="middle" class="t">decrypt (AES)</text>
+            <text x="431" y="244" text-anchor="middle" class="s">callback → status update</text>
+          </svg>
+          <figcaption>The pattern, not any partner's actual spec.</figcaption>
+        </figure>
+      </article>
+
+      <article class="card case">
+        <div>
+          <h3>Keeping production up, with a small team</h3>
+          <p>There's no separate SRE team, so production is part of the job. I led the recovery when we were hit by ransomware, and I handle the day-to-day: Nginx and SSL renewals, Sentry alerts, queue workers that get stuck.</p>
+          <ul>
+            <li>Learned the hard way that a worker can fail quietly; now queue age and backlog are things I monitor, not just errors.</li>
+            <li>Working down push-notification cost: OneSignal moved to MAU-based pricing, plus a cleanup script for inactive subscribers.</li>
+            <li>Agentic development with Claude Code, with guardrails: an ADR per decision, lint, types and tests green before merge.</li>
+          </ul>
+          <div class="stack">Nginx · certbot · Sentry · BullMQ · Laravel queue · Claude Code</div>
+        </div>
+        <figure class="diagram">
+          <svg viewBox="0 0 520 250" role="img" aria-label="Incident loop: detect, mitigate, find the root cause, prevent.">
+            <style>
+              .t{font:600 13px 'Plus Jakarta Sans',Inter,sans-serif;fill:#15201a}
+              .s{font:500 10.5px 'JetBrains Mono',monospace;fill:#7d877f}
+              .h{font:700 11px 'JetBrains Mono',monospace;fill:#2f7a4d;letter-spacing:.06em}
+            </style>
+            <text x="10" y="18" class="h">HOW I HANDLE INCIDENTS</text>
+            <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f7a4d"/></marker></defs>
+            <g fill="#fff" stroke="#2f7a4d">
+              <rect x="20" y="46" width="200" height="60" rx="10"/><rect x="300" y="46" width="200" height="60" rx="10"/>
+              <rect x="300" y="160" width="200" height="60" rx="10"/><rect x="20" y="160" width="200" height="60" rx="10"/>
+            </g>
+            <text x="120" y="72" text-anchor="middle" class="t">1 · Detect</text><text x="120" y="91" text-anchor="middle" class="s">Sentry · logs · queue age</text>
+            <text x="400" y="72" text-anchor="middle" class="t">2 · Mitigate first</text><text x="400" y="91" text-anchor="middle" class="s">rollback · disable · tell people</text>
+            <text x="400" y="186" text-anchor="middle" class="t">3 · Root cause</text><text x="400" y="205" text-anchor="middle" class="s">timeline · evidence</text>
+            <text x="120" y="186" text-anchor="middle" class="t">4 · Prevent</text><text x="120" y="205" text-anchor="middle" class="s">alert · test · runbook</text>
+            <g stroke="#2f7a4d" stroke-width="1.4" fill="none">
+              <line x1="220" y1="76" x2="296" y2="76" marker-end="url(#b)"/>
+              <line x1="400" y1="106" x2="400" y2="156" marker-end="url(#b)"/>
+              <line x1="300" y1="190" x2="224" y2="190" marker-end="url(#b)"/>
+              <line x1="120" y1="160" x2="120" y2="110" marker-end="url(#b)"/>
+            </g>
+          </svg>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="experience">
+    <div class="wrap">
+      <div class="kicker">Experience</div>
+      <h2>Frontend → full stack → backend → lead</h2>
+      <p class="intro">Seven years, mostly in healthtech. Having built frontends first is why I care about APIs that are pleasant to use.</p>
+
+      <div class="exp">
+        <div class="when">2021 — present</div>
+        <div>
+          <h3>Lead Backend Developer</h3>
+          <div class="org">PT YesDok Indonesia · telemedicine · promoted from Backend Developer</div>
+          <ul>
+            <li><b>Architecture:</b> designed API Gateway v4 (~450 routes, ~15 services); contributed to and now maintain V5, a modular monolith on Bun, Hono and TypeScript.</li>
+            <li><b>Integrations:</b> own insurer, payment, pharmacy and notification integrations with HMAC-SHA512 signing and AES-256 + RSA encryption.</li>
+            <li><b>Operations:</b> led recovery from a ransomware incident; run Nginx, SSL, Sentry and queue workers.</li>
+            <li><b>Leadership:</b> led 3 backend engineers including performance reviews; now coordinate 6 developers across backend, web and QA.</li>
+            <li><b>Product:</b> cover PM/BA work with no dedicated PM or BA: requirements, specs, backlog, partner contracts.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp">
+        <div class="when">2020 — 2021</div>
+        <div>
+          <h3>Full Stack Developer</h3>
+          <div class="org">Inovasi Alfatih Maulana</div>
+          <ul><li>Built client web apps end to end with Laravel and Vue.js: REST APIs, database design, admin dashboards.</li></ul>
+        </div>
+      </div>
+      <div class="exp">
+        <div class="when">2019 — 2020</div>
+        <div>
+          <h3>Frontend Developer</h3>
+          <div class="org">WIR Group · Jakarta</div>
+          <ul><li>Built Vue.js interfaces with product and backend teams.</li></ul>
+        </div>
+      </div>
+      <div class="exp">
+        <div class="when">2020 — 2024</div>
+        <div>
+          <h3>B.Sc. Computer Science</h3>
+          <div class="org">STTI NIIT I-Tech · Jakarta</div>
+          <ul><li>Studied while working. Thesis: an RFID and QR-code attendance system, built for and used at YesDok.</li></ul>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="row">
-      <div class="when">2019 — 2020</div>
-      <div>
-        <h3>Frontend Developer</h3>
-        <div class="org">WIR Group, Jakarta</div>
-        <p>Vue.js interfaces, working alongside product and backend engineers.</p>
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <div class="kicker">Projects</div>
+      <h2>Built on my own time</h2>
+      <p class="intro">Products I designed and shipped myself, plus practice I keep public.</p>
+      <div class="projects">
+        <a class="card proj" href="https://yukpuncak.com" target="_blank" rel="noopener">
+          <div class="tagline">Live product</div>
+          <h3>YukPuncak</h3>
+          <p>Villa booking for the Puncak area: search by date and guests, filters by type and amenities, weekday and weekend pricing, and a partner flow for villa owners. Web plus iOS and Android apps.</p>
+          <div class="foot"><span class="tech">Next.js · mobile apps</span><span class="go">yukpuncak.com →</span></div>
+        </a>
+        <a class="card proj" href="https://finance-private.vercel.app/dashboard" target="_blank" rel="noopener">
+          <div class="tagline">Live product</div>
+          <h3>WealthWise</h3>
+          <p>Personal finance and wealth management with action plans. Mobile-first, installable, every query scoped to the signed-in user, and nothing deploys unless the verify script passes.</p>
+          <div class="foot"><span class="tech">Next.js · MongoDB · Vercel</span><span class="go">Open app →</span></div>
+        </a>
+        <div class="card proj">
+          <div class="tagline">AI system · private</div>
+          <h3>Gold (XAUUSD) trading analytics</h3>
+          <p>A 24/7 analytics and trading assistant: a Python engine on M5 candles, Claude models for the analysis, a MetaTrader 5 EA for execution, SQLite decision logs and Telegram alerts. Risk limits live in code, outside the model.</p>
+          <div class="foot"><span class="tech">Python · Claude API · MetaTrader 5 · SQLite</span><span class="go">On request</span></div>
+        </div>
+        <a class="card proj" href="https://github.com/iamfirmansyah" target="_blank" rel="noopener">
+          <div class="tagline">Practice · Java</div>
+          <h3>One API, Spring Boot and Quarkus</h3>
+          <p>The same trades API in two Java frameworks with the same test suite: JPA, validation, and correct 201/400/404/405 behaviour.</p>
+          <div class="foot"><span class="tech">Java 21 · Spring Boot · Quarkus · JUnit</span><span class="go">GitHub →</span></div>
+        </a>
       </div>
     </div>
+  </section>
 
-    <div class="row">
-      <div class="when">2020 — 2024</div>
-      <div>
-        <h3>B.Sc. Computer Science</h3>
-        <div class="org">STTI NIIT I-Tech, Jakarta</div>
-        <p>Studied while working. Thesis: an RFID and QR-code attendance system, built for and used at YesDok.</p>
+  <section class="sec" id="skills">
+    <div class="wrap">
+      <div class="kicker">Skills</div>
+      <h2>What I use, and what I'm adding</h2>
+      <p class="intro">Split honestly: the left column is production experience, the right is hands-on through projects.</p>
+      <table class="skill-table">
+        <thead><tr><th>Area</th><th>In production</th><th>Hands-on / learning now</th></tr></thead>
+        <tbody>
+          <tr><td>Languages</td><td>PHP, TypeScript, JavaScript, Go, SQL</td><td class="learn">Java 21, Python</td></tr>
+          <tr><td>Backend</td><td>Laravel, Lumen, Hono on Bun, NestJS, Node.js, Next.js</td><td class="learn">Spring Boot, Quarkus</td></tr>
+          <tr><td>Data &amp; async</td><td>MySQL, PostgreSQL, MongoDB, Redis/Valkey, Drizzle, BullMQ, Laravel queue, outbox</td><td class="learn">Kafka</td></tr>
+          <tr><td>APIs &amp; security</td><td>REST design, API gateway, Socket.IO, LiveKit (WebRTC), HMAC, AES-256, RSA, JWT</td><td class="learn">gRPC</td></tr>
+          <tr><td>Infra &amp; ops</td><td>Linux, Nginx, Docker, GitHub Actions, Vercel, Sentry, SSL</td><td class="learn">AWS, Kubernetes, ArgoCD, Datadog</td></tr>
+          <tr><td>AI engineering</td><td>Claude Code, agentic workflows, MCP</td><td class="learn">LLM apps with the Claude API</td></tr>
+        </tbody>
+      </table>
+
+      <div class="principles">
+        <div class="card"><h3>Decide on paper first</h3><p>Every significant change gets a short ADR. It makes reviews faster and keeps the next person from guessing.</p></div>
+        <div class="card"><h3>Don't break clients</h3><p>Old endpoints keep working; new behaviour goes to a new route. Mobile apps and partners move on their own schedule.</p></div>
+        <div class="card"><h3>AI, with guardrails</h3><p>I build fast with agents, and nothing merges until lint, types and tests are green and I've checked the claims myself.</p></div>
       </div>
     </div>
   </section>
-
-  <section id="projects">
-    <h2>Things I built on my own</h2>
-
-    <div class="project">
-      <div class="head"><h3>YukPuncak</h3><a class="meta" href="https://yukpuncak.com">yukpuncak.com ↗</a></div>
-      <p>A booking site for villas around Puncak, where I live. Search by date and number of guests, filter by type and amenities, see weekday and weekend prices, and villa owners can sign up as partners. There are iOS and Android apps too.</p>
-      <div class="stack">Next.js · mobile apps</div>
-    </div>
-
-    <div class="project">
-      <div class="head"><h3>WealthWise</h3><a class="meta" href="https://finance-private.vercel.app/dashboard">live app ↗</a></div>
-      <p>My personal finance tool: budgets, wealth tracking and a plan for what to do next. Mobile-first, installable as an app, every query scoped to the signed-in user, and nothing ships unless the verify script passes.</p>
-      <div class="stack">Next.js · MongoDB · Vercel</div>
-    </div>
-
-    <div class="project">
-      <div class="head"><h3>Gold (XAUUSD) trading analytics</h3><span class="meta">private</span></div>
-      <p>A forex analytics and trading assistant that runs around the clock on its own machine. A Python engine reads M5 candles and builds the market picture, Claude models write the analysis, a MetaTrader 5 EA executes, every decision is logged to SQLite, and updates arrive on Telegram. The one rule I don't hand to the AI: risk limits are hard-coded and checked outside the model.</p>
-      <div class="stack">Python · MetaTrader 5 · Claude API · SQLite · Telegram bot</div>
-    </div>
-
-    <div class="project">
-      <div class="head"><h3>One API, two Java frameworks</h3><a class="meta" href="https://github.com/iamfirmansyah">GitHub ↗</a></div>
-      <p>The same small trades API written in Spring Boot and in Quarkus, with the same test suite, to learn where the two actually differ.</p>
-      <div class="stack">Java 21 · Spring Boot · Quarkus · JPA · JUnit</div>
-    </div>
-
-    <div class="project">
-      <div class="head"><h3>Older experiments</h3><a class="meta" href="https://github.com/iamfirmansyah">GitHub ↗</a></div>
-      <p><a href="https://github.com/iamfirmansyah/smart-attendance">Smart attendance</a> (my thesis), <a href="https://github.com/iamfirmansyah/go-implement-jwt">JWT in Go</a>, <a href="https://github.com/iamfirmansyah/go-mini-project">a clean-architecture Go service</a>, <a href="https://github.com/iamfirmansyah/RESTful-API-Nodejs-Sequelize">a Node.js REST API</a>, and <a href="https://github.com/iamfirmansyah/Pengaduan-Masyarakat">a public complaints app</a>.</p>
-    </div>
-  </section>
-
-  <section id="toolkit">
-    <h2>Toolkit</h2>
-    <dl class="kit">
-      <div><dt>Every day</dt><dd>PHP and Laravel, TypeScript on Bun (Hono) and Node (NestJS), Go, MySQL, PostgreSQL, MongoDB, Redis/Valkey, BullMQ, Socket.IO, LiveKit, Nginx, Docker, Sentry.</dd></div>
-      <div><dt>How I work</dt><dd>Write the decision down first (ADRs). Keep modules honest about which tables they own. Agentic coding with Claude Code, but nothing merges until lint, types and tests are green.</dd></div>
-      <div><dt>Learning now</dt><dd>Java with Spring Boot and Quarkus, Kafka, Kubernetes with ArgoCD, AWS, and Go concurrency done properly. Hands-on in side projects, not yet in production.</dd></div>
-    </dl>
-  </section>
-
-  <section>
-    <h2>Now</h2>
-    <div class="now">
-      <p>YesDok's office closes at the end of December 2026, so I'm looking for my next team. I'd most like to work on healthtech, insurance, payments or fintech, where my integration and security experience counts.</p>
-      <p class="small">Updated December 2026</p>
-    </div>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Email is best: <a href="mailto:imamfirmansyah724@gmail.com">imamfirmansyah724@gmail.com</a>. I'm also on <a href="https://linkedin.com/in/iam-fireman">LinkedIn</a> and <a href="https://github.com/iamfirmansyah">GitHub</a>, and my CV is <a href="Imam-Firmansyah-CV.pdf">here as a PDF</a>.</p>
-  </section>
-
-  <footer class="meta">
-    <span>© 2026 Imam Firmansyah</span>
-    <span>“Mulai aja dulu.”</span>
-  </footer>
 </main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Hiring a backend engineer?</h2>
+    <p>I'm looking for a Senior or Lead Backend role from January 2027, ideally in healthtech, insurance, payments or fintech. Jakarta hybrid or remote.</p>
+    <div class="cta">
+      <a class="btn solid" href="mailto:imamfirmansyah724@gmail.com">imamfirmansyah724@gmail.com</a>
+      <a class="btn" href="Imam-Firmansyah-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn" href="https://linkedin.com/in/iam-fireman" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Imam Firmansyah · Bogor, Indonesia</span><span>“Mulai aja dulu.”</span></div>
+</footer>
 </body>
 </html>
