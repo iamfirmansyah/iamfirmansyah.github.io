@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Imam Firmansyah · CV · Lead Backend Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, Arial, sans-serif; color: #1f2933; font-size: 9.6pt; line-height: 1.45; background: #fff; }
+    .page { max-width: 190mm; margin: 0 auto; }
+    @media screen { body { background: #eef1f5; } .page { background: #fff; padding: 14mm; margin: 24px auto; box-shadow: 0 6px 30px rgba(0,0,0,.08); } }
+    a { color: inherit; text-decoration: none; }
+    .accent { color: #0f766e; }
+
+    header { border-bottom: 2px solid #0f766e; padding-bottom: 9px; margin-bottom: 10px; }
+    h1 { font-size: 21pt; font-weight: 800; letter-spacing: -.01em; color: #0b1220; }
+    .title { font-size: 11pt; font-weight: 600; color: #0f766e; margin-top: 1px; }
+    .contact { margin-top: 6px; font-size: 8.8pt; color: #3e4c59; }
+    .contact span + span::before { content: " · "; color: #9aa5b1; }
+
+    h2 { font-size: 9.6pt; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #0f766e; margin: 11px 0 5px; padding-bottom: 2px; border-bottom: 1px solid #d9e2ec; }
+    p { margin-bottom: 4px; }
+    ul { margin: 3px 0 0 14px; }
+    li { margin-bottom: 2.5px; }
+    li::marker { color: #0f766e; }
+
+    .role { margin-top: 7px; break-inside: avoid; }
+    .role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .role-title { font-weight: 700; font-size: 10.2pt; color: #0b1220; }
+    .role-org { font-weight: 600; color: #3e4c59; }
+    .when { font-size: 8.8pt; color: #52606d; white-space: nowrap; }
+    .context { font-size: 8.8pt; color: #616e7c; font-style: italic; margin-top: 1px; }
+    b { font-weight: 650; color: #0b1220; }
+
+    .skills { display: grid; grid-template-columns: 34mm 1fr; gap: 3px 10px; }
+    .skills dt { font-weight: 700; color: #0b1220; }
+    .skills dd { color: #323f4b; }
+    .note { font-size: 8.6pt; color: #616e7c; }
+
+    .proj { margin-top: 5px; break-inside: avoid; }
+    .proj-head { display: flex; justify-content: space-between; gap: 10px; }
+    .proj-name { font-weight: 700; color: #0b1220; }
+    .proj-link { font-size: 8.6pt; color: #0f766e; white-space: nowrap; }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Imam Firmansyah</h1>
+    <div class="title">Lead Backend Engineer · Healthtech, Insurance &amp; Payment Integrations</div>
+    <div class="contact">
+      <span>Bogor, Indonesia (Jakarta hybrid / remote)</span>
+      <span><a href="mailto:imamfirmansyah724@gmail.com">imamfirmansyah724@gmail.com</a></span>
+      <span><a href="https://linkedin.com/in/iam-fireman">linkedin.com/in/iam-fireman</a></span>
+      <span><a href="https://github.com/iamfirmansyah">github.com/iamfirmansyah</a></span>
+      <span><a href="https://iamfirmansyah.github.io">iamfirmansyah.github.io</a></span>
+    </div>
+  </header>
+
+  <h2>Summary</h2>
+  <p>Lead Backend Engineer with <b>7 years</b> in software engineering, 5+ of them building <b>YesDok</b>, an Indonesian telemedicine platform (nearly 500K users, 6,000+ registered doctors). I design APIs and architecture, from an <b>API gateway in front of ~15 services</b> to a <b>TypeScript modular monolith on Bun</b>, and own secure integrations with insurers, payment gateways and pharmacies. I coordinate a cross-functional team of 6, cover product and business analysis, and work AI-first with agentic tools under engineering guardrails. Available from <b>January 2027</b>.</p>
+
+  <h2>Experience</h2>
+  <div class="role">
+    <div class="role-head">
+      <div><span class="role-title">Lead Backend Developer</span> · <span class="role-org">PT YesDok Indonesia</span></div>
+      <div class="when">2021 – Present</div>
+    </div>
+    <div class="context">Telemedicine platform (ISO 27001): video/chat consultations, insurance-covered care, e-prescriptions, medicine delivery. Promoted from Backend Developer.</div>
+    <ul>
+      <li><b>Architecture:</b> designed and built <b>API Gateway v4</b> (~450 routes) in front of ~15 services; identified shared-database coupling between them and contributed to <b>V5</b>, a modular monolith (Bun, Hono, TypeScript, Drizzle ORM) migrated in strangler waves with ADRs and backward-compatible API paths. Now maintain V5's API, realtime (Socket.IO) and worker (BullMQ on Valkey: outbox, timers, PDF rendering) apps and LiveKit video consultations.</li>
+      <li><b>Integrations:</b> own third-party integrations with <b>Mandiri InHealth (FitAja)</b>, <b>IFG ONE</b>, <b>DOKU</b>, <b>Midtrans</b>, <b>K24</b> and <b>OneSignal</b>; implemented HMAC-SHA512 request signing and hybrid AES-256-CBC + RSA payload encryption for health and insurance data.</li>
+      <li><b>Reliability:</b> led recovery from a ransomware incident; run production operations across Nginx, SSL/certbot renewals, Sentry monitoring and queue workers; optimized push-notification cost (MAU-based pricing plus inactive-subscriber cleanup).</li>
+      <li><b>Leadership:</b> led 3 backend engineers (task allocation, code review, performance reviews) and joined management discussions; now coordinate <b>6 developers</b> across backend, web and QA as de facto IT lead.</li>
+      <li><b>Product &amp; business:</b> cover PM/BA responsibilities: gather partner requirements, write specifications, prioritize the backlog, and review partnership agreements, flagging billing and tax issues before signing.</li>
+      <li><b>AI-native delivery:</b> adopted agentic development (Claude Code, sub-agents, MCP) with guardrails: an ADR per decision, lint/typecheck/tests before merge, golden tests for writes to legacy tables.</li>
+    </ul>
+  </div>
+  <div class="role">
+    <div class="role-head">
+      <div><span class="role-title">Full Stack Developer</span> · <span class="role-org">Inovasi Alfatih Maulana</span></div>
+      <div class="when">2020 – 2021</div>
+    </div>
+    <ul><li>Built client web applications end to end with Laravel and Vue.js: REST APIs, relational database design and admin dashboards.</li></ul>
+  </div>
+  <div class="role">
+    <div class="role-head">
+      <div><span class="role-title">Frontend Developer</span> · <span class="role-org">WIR Group, Jakarta</span></div>
+      <div class="when">2019 – 2020</div>
+    </div>
+    <ul><li>Built Vue.js user interfaces in cross-functional teams with product and backend engineers.</li></ul>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="proj">
+    <div class="proj-head"><span class="proj-name">YukPuncak: villa booking platform</span><a class="proj-link" href="https://yukpuncak.com">yukpuncak.com</a></div>
+    <div>Built a booking marketplace for villas in the Puncak area: search by date and guests, category and amenity filters, weekday/weekend pricing, partner (owner) onboarding, with iOS and Android apps. Next.js.</div>
+  </div>
+  <div class="proj">
+    <div class="proj-head"><span class="proj-name">WealthWise: personal finance &amp; wealth management</span><a class="proj-link" href="https://finance-private.vercel.app">finance-private.vercel.app</a></div>
+    <div>Built a mobile-first PWA for budgeting, wealth tracking and action plans with per-user data scoping and a verify-then-deploy pipeline. Next.js, MongoDB, Vercel.</div>
+  </div>
+  <div class="proj">
+    <div class="proj-head"><span class="proj-name">Trades API in Spring Boot and Quarkus</span><a class="proj-link" href="https://github.com/iamfirmansyah">github.com/iamfirmansyah</a></div>
+    <div>The same REST API (JPA, Bean Validation, 201/400/404/405 semantics) in two Java frameworks with integration tests (MockMvc, RestAssured).</div>
+  </div>
+
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>PHP, TypeScript, JavaScript, Go, SQL, Java</dd>
+    <dt>Backend</dt><dd>Laravel, Lumen, Hono (Bun), NestJS, Node.js/Express, Next.js, Spring Boot, Quarkus; REST API design, API gateway, modular monolith</dd>
+    <dt>Data &amp; messaging</dt><dd>MySQL, PostgreSQL, MongoDB, Redis/Valkey, Drizzle ORM, BullMQ, Laravel Queue, outbox pattern, Kafka</dd>
+    <dt>Realtime &amp; security</dt><dd>Socket.IO, WebRTC (LiveKit), HMAC-SHA512, AES-256-CBC, RSA, JWT/session auth</dd>
+    <dt>Infra &amp; ops</dt><dd>Linux, Nginx, Docker, GitHub Actions, Vercel, Sentry, SSL/certbot, AWS, Kubernetes, ArgoCD, Datadog</dd>
+    <dt>AI-native</dt><dd>Claude Code, agentic workflows, MCP, AI-assisted code review</dd>
+    <dt>Practices</dt><dd>ADRs, strangler migration, code review, incident response, requirements &amp; specs, stakeholder management</dd>
+  </dl>
+  <p class="note" style="margin-top:4px">Production experience: everything above except Java, Spring Boot, Quarkus, Kafka, AWS, Kubernetes, ArgoCD and Datadog, which I use in hands-on projects and am actively deepening.</p>
+
+  <h2>Education</h2>
+  <div class="role-head">
+    <div><span class="role-title">Bachelor of Computer Science</span> · <span class="role-org">STTI NIIT I-Tech, Jakarta</span></div>
+    <div class="when">2020 – 2024</div>
+  </div>
+  <div>Thesis: RFID and QR-code attendance system built for PT YesDok Indonesia.</div>
+</div>
+</body>
+</html>
