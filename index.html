@@ -138,6 +138,12 @@
     .job li { margin-bottom: 4px; }
     .job li b { color: var(--ink); }
 
+    .shipped { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .shipped button { text-align: left; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 12px; padding: 13px 16px; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 2px 2px 0 var(--ink); transition: transform .12s, box-shadow .12s, background .12s; }
+    .shipped button::after { content: ' ↗'; color: var(--green-2); }
+    .shipped button:hover { background: var(--green-soft); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+    @media (max-width: 860px) { .shipped { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .shipped { grid-template-columns: 1fr; } }
     a.proj { display: flex; flex-direction: column; text-decoration: none; transition: transform .12s, box-shadow .12s; }
     a.proj:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
     .proj .kind2 { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--amber); }
@@ -218,6 +224,26 @@
     <div class="fact-card"><b>January 2027</b><span>hybrid Jakarta or remote</span></div>
   </div>
 
+  <section class="sec" id="shipped">
+    <div class="kicker">Shipped at YesDok</div>
+    <h2>Features I built myself</h2>
+    <p style="color:var(--soft);max-width:680px;margin:-6px 0 18px">Almost everything on the map above came out of my keyboard. Click a feature to see where it lives in the system.</p>
+    <div class="shipped">
+      <button data-go="aiEye">AI eye scan · cataract detection</button>
+      <button data-go="video">Video call &amp; chat system</button>
+      <button data-go="payments">Payment gateway (DOKU, Midtrans)</button>
+      <button data-go="mysql">Database replication</button>
+      <button data-go="video">VivaMedika web video integration</button>
+      <button data-go="doctor">Specialist &amp; general doctor system</button>
+      <button data-go="sentry">Internal monitoring system</button>
+      <button data-go="insurers">Insurance integrations (InHealth, IFG)</button>
+      <button data-go="pharmacy">Pharmacy delivery (K24)</button>
+      <button data-go="push">Push notifications (OneSignal)</button>
+      <button data-go="gateway" data-mode="v4">API Gateway v4</button>
+      <button data-go="api">V5 modular monolith</button>
+    </div>
+  </section>
+
   <section class="sec" id="experience">
     <div class="kicker">Experience</div>
     <h2>Frontend → full stack → backend → lead</h2>
@@ -228,6 +254,7 @@
           <div class="org">PT YesDok Indonesia · telemedicine · promoted from Backend Developer</div>
           <ul>
             <li><b>Architecture:</b> designed API Gateway v4 (~450 routes, ~15 services); contributed to and now maintain V5, a modular monolith on Bun, Hono and TypeScript.</li>
+            <li><b>Shipped:</b> AI eye scan for cataract detection, video call &amp; chat, payments, database replication, VivaMedika web video, specialist &amp; GP doctor system, internal monitoring.</li>
             <li><b>Integrations:</b> insurers (Mandiri InHealth, IFG ONE), payments (DOKU, Midtrans), pharmacy (K24), push (OneSignal), with HMAC-SHA512 and AES-256 + RSA.</li>
             <li><b>Operations:</b> led recovery from a ransomware incident; Nginx, SSL, Sentry, queue workers.</li>
             <li><b>People &amp; product:</b> led 3 engineers incl. performance reviews; now coordinate 6 developers and cover PM/BA work.</li>
@@ -326,34 +353,39 @@
   const INFO = {
     intro: { kind: 'core', title: 'This is the system I work on', body: [
       'YesDok is an Indonesian telemedicine platform: patients consult doctors by video or chat, insurers can cover it, prescriptions go to pharmacies for delivery. Nearly 500K users and 6,000+ doctors by the company\'s count.',
-      'I\'m the backend lead. Click any box to see what it does and what I did there, switch to <b>V4</b> to see where we came from, or press <b>▶ Trace a consultation</b>.'],
+      'I\'m the backend lead, and I built nearly every feature on this map myself. Click any box to see what it does and what I did there, switch to <b>V4</b> to see where we came from, or press <b>▶ Trace a consultation</b>.'],
       facts: [['7 yrs', 'software engineering, 5+ on this system'], ['~450', 'routes in the gateway I designed']] },
     patient: { kind: 'client', title: 'Patient app', sub: 'iOS · Android · web', body: ['Patients book consultations, chat and video-call doctors, pay or use insurance, and order medicine.'],
       did: ['Old app versions keep working: existing endpoints are never changed, new behaviour gets a new route, and old versions are retired through forced updates.'] },
-    doctor: { kind: 'client', title: 'Doctor app', sub: 'mobile · web', body: ['Doctors receive consultation requests in real time, chat, run video sessions and write prescriptions.'] },
+    doctor: { kind: 'client', title: 'Doctor app', sub: 'GP · specialist', body: ['Doctors receive consultation requests in real time, chat, run video sessions and write prescriptions.'],
+      did: ['Built the specialist and general-practitioner doctor system: how both kinds of doctors are set up, found and booked.'] },
     partners: { kind: 'client', title: 'Partner systems', sub: "insurers' own apps", body: ['Insurance partners call our APIs from their own apps. Their URLs must never change, even while we rebuild what sits behind them.'],
       did: ['nginx routes their existing URLs to V5 once a route is migrated, so partners never had to redeploy.'] },
     nginx: { kind: 'core', title: 'nginx · edge router', sub: 'strangler switch', body: ['The single entry point. Each route goes either to the new V5 app or to the legacy stack, so we can migrate one route at a time.'],
       did: ['Route-by-route migration in waves (W0 → W4), keeping URLs stable for apps and partners.', 'Own the boring-but-critical bits: SSL certificates (certbot renewals), proxy config.'], stack: 'Nginx · certbot · Linux' },
     api: { kind: 'core', title: 'V5 api', sub: 'Hono · Bun · TS', body: ['The HTTP side of the modular monolith. Each domain is a module: routes → service → repo, and only a module\'s repo may touch its tables.'],
       did: ['Contributed to the V5 design and now maintain it.', 'One ADR per decision; lint, typecheck and tests must be green before merge.', 'Response formats kept compatible with V2/V3 clients where V5 replaces old endpoints.'], stack: 'Bun · Hono · TypeScript · Drizzle ORM · bun test' },
-    realtime: { kind: 'core', title: 'V5 realtime', sub: 'Socket.IO', body: ['Pushes consultation events and chat to patients and doctors as they happen.'], stack: 'Socket.IO · Node' },
+    realtime: { kind: 'core', title: 'V5 realtime', sub: 'Socket.IO', body: ['Pushes consultation events and chat to patients and doctors as they happen.'],
+      did: ['Built the consultation chat and the realtime events around video calls.'], stack: 'Socket.IO · Node' },
     worker: { kind: 'core', title: 'V5 worker', sub: 'BullMQ on Valkey', body: ['Everything that shouldn\'t block a request: the transactional outbox, timers, retention jobs, PDF rendering, notifications.'],
       did: ['Learned the hard way that a worker can fail quietly: queue backlog and job age are things to alert on, not just errors.'], stack: 'BullMQ · Valkey · outbox pattern' },
     mysql: { kind: 'data', title: 'MySQL', sub: '278 tables', body: ['The main database, shared with the legacy stack during the migration.'],
-      did: ['Schema changes go through a separate, append-only migration repo and are deployed before the code that needs them.'], stack: 'MySQL · migrations repo · Drizzle' },
+      did: ['Set up database replication.', 'Schema changes go through a separate, append-only migration repo and are deployed before the code that needs them.'], stack: 'MySQL · replication · migrations repo · Drizzle' },
     valkey: { kind: 'data', title: 'Valkey', sub: 'queues · cache', body: ['Redis-compatible store behind BullMQ queues and caching.'] },
     insurers: { kind: 'ext', title: 'Insurers', sub: 'Mandiri InHealth · IFG ONE', body: ['Insurance-covered consultations depend on these integrations working and on patient data staying private.'],
       did: ['Own the integrations end to end, from the partner\'s spec to production callbacks.', 'Requests signed with HMAC-SHA512; payloads encrypted with AES-256-CBC, the key wrapped with the partner\'s RSA public key.', 'Read partnership contracts before signing; once flagged billing and tax problems.'], stack: 'HMAC-SHA512 · AES-256-CBC · RSA' },
     payments: { kind: 'ext', title: 'Payment gateways', sub: 'DOKU · Midtrans', body: ['Patients who pay themselves go through these gateways; their callbacks tell us a payment really happened.'],
-      did: ['Integrated both gateways and their payment callbacks.'] },
+      did: ['Built the payment flow and integrated both gateways and their callbacks.'] },
     pharmacy: { kind: 'ext', title: 'Pharmacy delivery', sub: 'K24', body: ['Prescriptions written in a consultation are sent on for delivery.'] },
     push: { kind: 'ext', title: 'Push notifications', sub: 'OneSignal', body: ['Reminders and status updates to patients and doctors.'],
       did: ['Working down notification cost: moved to MAU-based pricing and wrote a cleanup script for inactive subscribers.'] },
-    video: { kind: 'ext', title: 'Video consultations', sub: 'LiveKit (WebRTC)', body: ['The actual doctor–patient video call. Our backend issues access and tracks the session.'], stack: 'LiveKit · WebRTC' },
-    sentry: { kind: 'ext', title: 'Monitoring', sub: 'Sentry · logs', body: ['Errors from api, realtime and worker end up here.'],
-      did: ['Led the recovery when we were hit by ransomware.', 'Incident routine: detect → mitigate first → root cause → prevent (alert, test, runbook).'] },
+    video: { kind: 'ext', title: 'Video consultations', sub: 'LiveKit · VivaMedika', body: ['The actual doctor–patient video call. Our backend issues access and tracks the session.'],
+      did: ['Built the video call and chat system for consultations.', 'Integrated VivaMedika for web-based video calls.'], stack: 'LiveKit · WebRTC · VivaMedika' },
+    sentry: { kind: 'core', title: 'Monitoring', sub: 'internal · Sentry', body: ['Errors from api, realtime and worker end up here, next to our own internal monitoring.'],
+      did: ['Built an internal monitoring system for the platform.', 'Led the recovery when we were hit by ransomware.', 'Incident routine: detect → mitigate first → root cause → prevent (alert, test, runbook).'] },
     legacy: { kind: 'legacy', title: 'Legacy V2–V4', sub: 'Laravel / Lumen services', body: ['Still serving routes that haven\'t moved yet. Their contracts are frozen: only critical bug fixes, all new behaviour goes to V5.'] },
+    aiEye: { kind: 'core', title: 'AI eye scan', sub: 'cataract screening', body: ['An early-detection feature: the app screens an eye scan with AI and flags possible cataract, so the patient can be sent to a doctor sooner.'],
+      did: ['Built the AI eye-scan feature for cataract detection.'] },
     gateway: { kind: 'core', title: 'API Gateway v4', sub: '~450 routes', body: ['I designed and built this gateway to put ~15 services behind one front door with shared auth and routing.'],
       did: ['One entry point for apps and partners.', 'It also made the problem below visible: every service it fronted talked to the same database.'], facts: [['~450', 'routes'], ['~15', 'services behind it']] },
     services: { kind: 'core', title: '~15 services', sub: 'Laravel · Lumen · NestJS · Go', body: ['Looked like microservices: separate repos, separate deploys. Every new feature became a new repo registered in the gateway.'] },
@@ -370,12 +402,12 @@
       ['legacy', 790, 255, 195, 54],
       ['video', 10, 236, 205, 48], ['insurers', 10, 308, 205, 48], ['payments', 10, 380, 205, 48], ['pharmacy', 10, 452, 205, 48],
       ['mysql', 300, 425, 145, 50], ['valkey', 470, 425, 145, 50], ['push', 640, 425, 170, 50],
-      ['sentry', 830, 400, 155, 50],
+      ['sentry', 830, 400, 155, 50], ['aiEye', 830, 470, 155, 50],
     ],
     groups: [{ x: 252, y: 214, w: 497, h: 108, cls: 'group-box', label: 'V5 · MODULAR MONOLITH', lc: 'group-lbl' }],
     edges: [['patient', 'nginx'], ['doctor', 'nginx'], ['partners', 'nginx'], ['nginx', 'api'], ['nginx', 'realtime'], ['nginx', 'legacy'],
       ['api', 'mysql'], ['worker', 'valkey'], ['worker', 'mysql'],
-      ['api', 'video'], ['api', 'insurers'], ['api', 'payments'], ['api', 'pharmacy'], ['worker', 'push'], ['worker', 'sentry']],
+      ['api', 'video'], ['api', 'insurers'], ['api', 'payments'], ['api', 'pharmacy'], ['worker', 'push'], ['worker', 'sentry'], ['api', 'aiEye']],
   };
   const V4 = {
     nodes: [
@@ -523,6 +555,10 @@
   }
 
   build('v4', V4); build('v5', V5);
+  document.querySelectorAll('.shipped [data-go]').forEach((b) => b.addEventListener('click', () => {
+    stopTrace(); setMode(b.dataset.mode || 'v5'); select(b.dataset.go);
+    document.getElementById('explorer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
   const st = document.querySelector('.stage'); if (st.scrollWidth > st.clientWidth) st.scrollLeft = (st.scrollWidth - st.clientWidth) * 0.4;
   render('intro');
   document.getElementById('btnV4').onclick = () => setMode('v4');
