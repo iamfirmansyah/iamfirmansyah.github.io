@@ -4,489 +4,534 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Imam Firmansyah · Lead Backend Engineer</title>
-  <meta name="description" content="Lead Backend Engineer, 7 years. Telemedicine, insurance and payment systems in Indonesia: API gateway to modular monolith, secure partner integrations, team lead. Available January 2027.">
+  <meta name="description" content="Lead Backend Engineer, 7 years. Explore the telemedicine system I build: API gateway to modular monolith, insurer and payment integrations, realtime and queues. Available January 2027.">
   <meta property="og:title" content="Imam Firmansyah · Lead Backend Engineer">
-  <meta property="og:description" content="Telemedicine, insurance & payment systems. API gateway → modular monolith. Available January 2027.">
+  <meta property="og:description" content="Click through the system I build: telemedicine, insurance and payments. Available January 2027.">
   <meta property="og:image" content="https://iamfirmansyah.github.io/images/imam-2026.jpg">
   <meta property="og:url" content="https://iamfirmansyah.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fbfaf6; --surface: #ffffff; --ink: #15201a; --soft: #4b5750; --faint: #7d877f;
-      --line: #e4e1d8; --green: #1f5d3a; --green-2: #2f7a4d; --green-soft: #e9f1ea; --amber: #b7791f;
-      --head: 'Fraunces', Lora, Georgia, serif; --body: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-      --r: 14px;
+      --bg: #f3f2ee; --canvas: #f7f6f2; --paper: #ffffff; --ink: #141a16; --soft: #4d5650; --faint: #868e88;
+      --line: #dcd9d0; --dot: #d4d1c7; --green: #1f6b3f; --green-2: #2c8a53; --green-soft: #e4f0e7;
+      --amber: #b86e12; --amber-soft: #fbefdc; --red: #b4402a; --red-soft: #f8e4df; --blue: #2f5fa7; --blue-soft: #e3ebf7; --violet: #6a4fb3; --violet-soft: #ece7f8;
+      --sans: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+    button { font: inherit; color: inherit; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
     .mono { font-family: var(--mono); }
-    h1, h2, h3 { font-family: var(--head); font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
 
-    /* top bar */
-    .bar { border-bottom: 1px solid var(--line); background: rgba(251, 250, 246, .92); position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.2) blur(6px); }
-    .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-    .brand { font-family: var(--head); font-weight: 700; font-size: 19px; text-decoration: none; }
-    .brand span { color: var(--green-2); }
-    .menu { display: flex; gap: 24px; font-size: 14.5px; }
-    .menu a { text-decoration: none; color: var(--soft); }
-    .menu a:hover { color: var(--green); }
-    @media (max-width: 820px) { .menu { display: none; } }
+    /* header */
+    header.top { padding: 22px 0 18px; }
+    .top .wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .me { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 280px; }
+    .me img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; border: 2px solid var(--ink); }
+    .me h1 { font-size: 22px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
+    .me p { font-size: 14.5px; color: var(--soft); }
+    .pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--green); background: var(--green-soft); border: 1px solid #c4dcca; padding: 4px 10px; border-radius: 999px; }
+    .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--green-2); animation: blink 2s infinite; }
+    @keyframes blink { 50% { opacity: .35; } }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 10px; border: 1.5px solid var(--ink); background: var(--paper); font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; box-shadow: 2px 2px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+    .btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+    .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.dark { background: var(--ink); color: #fff; }
+    .btn.green { background: var(--green); color: #fff; border-color: var(--green); box-shadow: 2px 2px 0 #0d3a20; }
 
-    .btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14.5px; text-decoration: none; border-radius: 10px; padding: 11px 18px; border: 1px solid var(--line); background: var(--surface); transition: border-color .15s, background .15s; }
-    .btn:hover { border-color: var(--green); }
-    .btn.solid { background: var(--green); border-color: var(--green); color: #fff; }
-    .btn.solid:hover { background: var(--green-2); }
-    .btn svg { width: 16px; height: 16px; }
+    /* explorer */
+    .explorer { position: relative; background: var(--canvas); border: 1.5px solid var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 4px 4px 0 var(--ink); }
+    .ex-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-bottom: 1.5px solid var(--ink); background: var(--paper); }
+    .ex-title { font-family: var(--mono); font-size: 12.5px; font-weight: 600; flex: 1; min-width: 220px; }
+    .ex-title span { color: var(--faint); font-weight: 400; }
+    .seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; }
+    .seg button { border: 0; background: var(--paper); padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .seg button + button { border-left: 1.5px solid var(--ink); }
+    .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .ex-body { display: grid; grid-template-columns: 1fr 360px; min-height: 560px; }
+    .stage { position: relative; background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size: 18px 18px; }
+    .stage svg { width: 100%; height: 100%; display: block; }
+    .swipe { display: none; } @media (max-width: 920px) { .swipe { display: inline; } }
+    .hint { position: absolute; left: 14px; bottom: 12px; font-family: var(--mono); font-size: 12px; color: var(--faint); background: rgba(247, 246, 242, .9); padding: 3px 8px; border-radius: 6px; pointer-events: none; }
+    .legend { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--soft); background: rgba(247, 246, 242, .92); padding: 4px 8px; border-radius: 6px; }
+    .legend span::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; background: var(--c); border: 1px solid var(--ink); }
 
-    /* hero */
-    .hero { padding: 64px 0 56px; }
-    .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: start; }
-    .avail { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--green); background: var(--green-soft); padding: 6px 12px; border-radius: 999px; }
-    .avail i { width: 8px; height: 8px; border-radius: 50%; background: var(--green-2); }
-    .hero h1 { font-size: clamp(40px, 5.6vw, 62px); margin: 18px 0 8px; }
-    .role { font-size: 19px; font-weight: 600; color: var(--green); margin-bottom: 18px; }
-    .pitch { font-size: 18.5px; color: var(--soft); max-width: 600px; }
-    .pitch b { color: var(--ink); font-weight: 600; }
-    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    /* nodes */
+    .node { cursor: pointer; outline: none; }
+    .node rect.box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; transition: fill .15s; }
+    .node rect.shadow { fill: var(--ink); }
+    .node .lbl { font: 700 13px var(--sans); fill: var(--ink); pointer-events: none; }
+    .node .sub { font: 500 10.5px var(--mono); fill: var(--faint); pointer-events: none; }
+    .node .tag { pointer-events: none; }
+    .node:hover rect.box, .node:focus-visible rect.box { fill: #fffbe9; }
+    .node.active rect.box { fill: var(--ink); }
+    .node.active .lbl { fill: #fff; }
+    .node.active .sub { fill: #c9cfca; }
+    .node.dim { opacity: .28; }
+    .node.warn rect.box { fill: var(--red-soft); }
+    .group-box { fill: rgba(228, 240, 231, .55); stroke: var(--green); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .group-lbl { font: 700 11px var(--mono); fill: var(--green); letter-spacing: .08em; }
+    .legacy-box { fill: rgba(251, 239, 220, .6); stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .legacy-lbl { font: 700 11px var(--mono); fill: var(--amber); letter-spacing: .08em; }
+    .edge { stroke: #8f968f; stroke-width: 1.5; fill: none; }
+    .edge.hot { stroke: var(--green-2); stroke-width: 2.5; }
+    .edge.bad { stroke: var(--red); stroke-dasharray: 4 4; }
+    .edge.dim { opacity: .18; }
+    .packet { fill: var(--green-2); stroke: var(--ink); stroke-width: 1; }
+    .note { font: 600 12px var(--sans); fill: var(--red); }
+    .view { transition: opacity .35s; }
+    .view.hidden { opacity: 0; pointer-events: none; }
 
-    /* recruiter card */
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
-    .quick { padding: 0; overflow: hidden; }
-    .quick-top { display: flex; gap: 16px; align-items: center; padding: 20px 22px; border-bottom: 1px solid var(--line); }
-    .quick-top img { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; }
-    .quick-top b { display: block; font-size: 16px; }
-    .quick-top span { font-size: 13.5px; color: var(--faint); }
-    .quick dl { padding: 8px 22px 6px; }
-    .quick dl div { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
-    .quick dl div:last-child { border-bottom: 0; }
-    .quick dt { color: var(--faint); }
-    .quick dd { font-weight: 500; }
-    .quick-foot { display: flex; gap: 8px; padding: 14px 22px 18px; }
-    .quick-foot .btn { flex: 1; justify-content: center; }
-    .quick-label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--green); padding: 14px 22px 0; }
-    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    /* panel */
+    .panel { border-left: 1.5px solid var(--ink); background: var(--paper); padding: 20px 20px 18px; display: flex; flex-direction: column; overflow-y: auto; max-height: 640px; }
+    .panel .kind { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--ink); background: var(--k, var(--green-soft)); margin-bottom: 10px; align-self: flex-start; }
+    .panel h2 { font-size: 22px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+    .panel p { color: var(--soft); font-size: 14.5px; margin-bottom: 10px; }
+    .panel h4 { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin: 12px 0 4px; }
+    .panel ul { padding-left: 16px; font-size: 14.5px; }
+    .panel li { margin-bottom: 5px; }
+    .panel .stack { font-family: var(--mono); font-size: 12px; color: var(--soft); background: var(--canvas); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; margin-top: 10px; }
+    .panel .fact { display: flex; gap: 10px; align-items: baseline; margin: 8px 0; }
+    .panel .fact b { white-space: nowrap; font-size: 26px; font-weight: 800; color: var(--green); }
+    .panel .fact span { font-size: 13.5px; color: var(--soft); }
+    .panel .nav { margin-top: auto; padding-top: 14px; display: flex; gap: 8px; }
+    .panel .nav .btn { padding: 7px 12px; font-size: 13px; }
+    .step { font-family: var(--mono); font-size: 12px; color: var(--green); font-weight: 600; margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chips button { border: 1.5px solid var(--ink); background: var(--paper); border-radius: 8px; padding: 4px 9px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .chips button:hover { background: #fffbe9; }
 
-    /* numbers */
-    .numbers { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
-    .numbers .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
-    .num { padding: 26px 20px; border-left: 1px solid var(--line); }
-    .num:first-child { border-left: 0; padding-left: 0; }
-    .num b { font-family: var(--head); font-size: 36px; font-weight: 600; color: var(--green); display: block; line-height: 1.1; }
-    .num span { font-size: 14px; color: var(--soft); }
-    @media (max-width: 760px) { .numbers .wrap { grid-template-columns: repeat(2, 1fr); } .num { border-left: 0; padding-left: 0; } }
+    @media (max-width: 920px) {
+      .ex-body { grid-template-columns: 1fr; }
+      .stage { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .stage svg { min-width: 780px; height: auto; }
+      .hint { position: sticky; left: 0; display: block; margin: 0 0 8px 10px; width: max-content; }
+      .panel { border-left: 0; border-top: 1.5px solid var(--ink); max-height: none; }
+      .legend { display: none; }
+    }
 
-    /* sections */
-    section.sec { padding: 80px 0 24px; }
-    .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--green-2); margin-bottom: 8px; }
-    .sec h2 { font-size: clamp(28px, 3.4vw, 38px); margin-bottom: 10px; }
-    .sec .intro { color: var(--soft); max-width: 680px; margin-bottom: 34px; }
+    /* quick facts */
+    .facts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 22px 0 0; }
+    .fact-card { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 12px; padding: 12px 14px; }
+    .fact-card b { display: block; font-size: 15px; font-weight: 800; }
+    .fact-card span { font-size: 13px; color: var(--soft); }
+    @media (max-width: 920px) { .facts { grid-template-columns: repeat(2, 1fr); } }
 
-    /* case studies */
-    .case { display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px; padding: 30px; margin-bottom: 22px; }
-    .case h3 { font-size: 24px; margin-bottom: 10px; }
-    .case p { color: var(--soft); margin-bottom: 12px; }
-    .case ul { list-style: none; margin: 8px 0 14px; }
-    .case li { padding-left: 22px; position: relative; margin-bottom: 7px; color: var(--ink); font-size: 15.5px; }
-    .case li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 10px; height: 2px; background: var(--green-2); }
-    .case .stack { font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
-    .diagram { background: #f6f5f0; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-    .diagram svg { width: 100%; height: auto; display: block; }
-    .diagram figcaption { font-size: 12.5px; color: var(--faint); margin-top: 8px; text-align: center; }
-    @media (max-width: 900px) { .case { grid-template-columns: 1fr; padding: 22px; } }
+    /* content sections */
+    section.sec { padding: 64px 0 8px; }
+    .kicker { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+    .sec h2 { font-size: clamp(26px, 3.2vw, 34px); font-weight: 800; letter-spacing: -.015em; margin: 4px 0 18px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+    .card { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 14px; padding: 20px 22px; box-shadow: 3px 3px 0 var(--ink); }
+    .job + .job { margin-top: 16px; }
+    .job-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+    .job h3 { font-size: 18px; font-weight: 800; }
+    .job .org { color: var(--green); font-weight: 700; font-size: 14.5px; }
+    .job .when { font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
+    .job ul { margin: 8px 0 0 18px; color: var(--soft); font-size: 15px; }
+    .job li { margin-bottom: 4px; }
+    .job li b { color: var(--ink); }
 
-    /* experience */
-    .exp { display: grid; grid-template-columns: 180px 1fr; gap: 28px; padding: 26px 0; border-top: 1px solid var(--line); }
-    .exp:first-of-type { border-top: 0; }
-    .exp .when { font-family: var(--mono); font-size: 13px; color: var(--faint); padding-top: 6px; }
-    .exp h3 { font-size: 22px; }
-    .exp .org { color: var(--green); font-weight: 600; margin: 2px 0 10px; }
-    .exp ul { padding-left: 18px; color: var(--soft); }
-    .exp li { margin-bottom: 6px; }
-    .exp li b { color: var(--ink); font-weight: 600; }
-    @media (max-width: 760px) { .exp { grid-template-columns: 1fr; gap: 4px; } }
+    a.proj { display: flex; flex-direction: column; text-decoration: none; transition: transform .12s, box-shadow .12s; }
+    a.proj:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .proj .kind2 { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--amber); }
+    .proj h3 { font-size: 19px; font-weight: 800; margin: 4px 0 6px; }
+    .proj p { color: var(--soft); font-size: 15px; flex: 1; }
+    .proj .foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13px; }
+    .proj .foot span { font-family: var(--mono); color: var(--faint); font-size: 12px; }
+    .proj .foot b { color: var(--green); }
 
-    /* projects */
-    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    @media (max-width: 820px) { .projects { grid-template-columns: 1fr; } }
-    .proj { padding: 24px; display: flex; flex-direction: column; text-decoration: none; transition: border-color .15s, transform .15s; }
-    a.proj:hover { border-color: var(--green-2); transform: translateY(-2px); }
-    .proj .tagline { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
-    .proj h3 { font-size: 21px; margin-bottom: 8px; }
-    .proj p { color: var(--soft); font-size: 15.5px; flex: 1; }
-    .proj .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
-    .proj .tech { font-family: var(--mono); font-size: 12px; color: var(--faint); }
-    .proj .go { font-size: 13.5px; font-weight: 600; color: var(--green); white-space: nowrap; }
+    table.skills { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 3px 3px 0 var(--ink); }
+    .skills th, .skills td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 14.5px; vertical-align: top; }
+    .skills tr:last-child td { border-bottom: 0; }
+    .skills th { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); background: var(--canvas); border-bottom: 1.5px solid var(--ink); }
+    .skills td:first-child { font-weight: 700; white-space: nowrap; }
+    .skills td.learn { color: var(--soft); }
+    @media (max-width: 760px) { .skills thead { display: none; } .skills td { display: block; border-bottom: 0; padding: 6px 16px; } .skills tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 0; } .skills td.learn::before { content: 'Learning: '; color: var(--faint); } }
 
-    /* skills */
-    .skill-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-    .skill-table th, .skill-table td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15px; }
-    .skill-table tr:last-child td { border-bottom: 0; }
-    .skill-table th { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); font-weight: 500; background: #f6f5f0; }
-    .skill-table td:first-child { font-weight: 600; width: 22%; }
-    .skill-table td.learn { color: var(--soft); }
-    @media (max-width: 760px) { .skill-table, .skill-table tbody, .skill-table tr, .skill-table td { display: block; width: 100% !important; } .skill-table thead { display: none; } .skill-table td.learn::before { content: 'Hands-on / learning: '; color: var(--faint); } }
+    .cta-end { margin: 64px 0 0; }
+    .cta-end .card { background: var(--ink); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 28px; box-shadow: 4px 4px 0 var(--green-2); }
+    .cta-end h2 { font-size: 26px; font-weight: 800; }
+    .cta-end p { color: #b9c2bc; }
+    .cta-end .btn { border-color: #fff; box-shadow: 2px 2px 0 var(--green-2); }
+    footer { padding: 28px 0 40px; font-size: 13px; color: var(--faint); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
-    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
-    .principles .card { padding: 22px; }
-    .principles h3 { font-size: 18px; margin-bottom: 6px; }
-    .principles p { color: var(--soft); font-size: 15px; }
-    @media (max-width: 820px) { .principles { grid-template-columns: 1fr; } }
-
-    /* contact */
-    .contact { margin: 80px 0 0; padding: 56px 0; background: var(--green); color: #eef6f0; }
-    .contact h2 { font-size: clamp(30px, 4vw, 44px); color: #fff; margin-bottom: 10px; }
-    .contact p { color: #cfe3d5; max-width: 620px; }
-    .contact .cta .btn { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .35); }
-    .contact .cta .btn.solid { background: #fff; color: var(--green); border-color: #fff; }
-    footer { padding: 22px 0 36px; font-size: 13.5px; color: var(--faint); }
-    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-
-    @media print { .bar, .cta, .contact .cta { display: none; } body { background: #fff; } }
+    @media (prefers-reduced-motion: reduce) { .pill i { animation: none; } .btn, a.proj { transition: none; } }
   </style>
 </head>
 <body>
 
-<div class="bar">
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="#">imam<span>.</span>firmansyah</a>
-    <nav class="menu">
-      <a href="#work">Case studies</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="btn solid" href="Imam-Firmansyah-CV.pdf" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>CV (PDF)</a>
-  </div>
-</div>
-
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="avail"><i></i>Open to work · available January 2027</span>
-      <h1>Imam Firmansyah</h1>
-      <div class="role">Lead Backend Engineer · Healthtech, insurance &amp; payments</div>
-      <p class="pitch">I've spent <b>7 years</b> building software, the last 5+ as the backend engineer behind <b>YesDok</b>, an Indonesian telemedicine platform. I design APIs and architecture, own the integrations with <b>insurers and payment gateways</b>, keep production running, and lead a <b>team of 6</b> while covering product and business analysis.</p>
-      <div class="cta">
-        <a class="btn solid" href="mailto:imamfirmansyah724@gmail.com">Email me</a>
-        <a class="btn" href="https://linkedin.com/in/iam-fireman" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/iamfirmansyah" target="_blank" rel="noopener">GitHub</a>
+    <div class="me">
+      <img src="images/imam-2026.jpg" alt="Imam Firmansyah" width="56" height="56">
+      <div>
+        <h1>Imam Firmansyah <span class="pill"><i></i>Open to work · Jan 2027</span></h1>
+        <p>Lead Backend Engineer · 7 years · healthtech, insurance &amp; payments · Bogor / Jakarta / remote</p>
       </div>
     </div>
-
-    <aside class="card quick" aria-label="Summary for recruiters">
-      <div class="quick-label">For recruiters · 30-second summary</div>
-      <div class="quick-top">
-        <img src="images/imam-2026.jpg" alt="Imam Firmansyah" width="76" height="76">
-        <div><b>Imam Firmansyah</b><span>Bogor, West Java, Indonesia</span></div>
-      </div>
-      <dl>
-        <div><dt>Looking for</dt><dd>Senior / Lead Backend Engineer</dd></div>
-        <div><dt>Experience</dt><dd>7 years (5+ at YesDok, promoted to Lead)</dd></div>
-        <div><dt>Work setup</dt><dd>Jakarta hybrid or remote, incl. international</dd></div>
-        <div><dt>Available</dt><dd>January 2027</dd></div>
-        <div><dt>Strongest in</dt><dd>API &amp; architecture, partner integrations, team lead</dd></div>
-        <div><dt>Main stack</dt><dd>PHP/Laravel, TypeScript (Bun, NestJS), Go, MySQL, PostgreSQL, Redis</dd></div>
-        <div><dt>Education</dt><dd>B.Sc. Computer Science, STTI NIIT I-Tech (2024)</dd></div>
-      </dl>
-      <div class="quick-foot">
-        <a class="btn solid" href="Imam-Firmansyah-CV.pdf" target="_blank" rel="noopener">Download CV</a>
-        <a class="btn" href="mailto:imamfirmansyah724@gmail.com">Contact</a>
-      </div>
-    </aside>
+    <div class="actions">
+      <a class="btn green" href="Imam-Firmansyah-CV.pdf" target="_blank" rel="noopener">↓ CV (PDF)</a>
+      <a class="btn" href="mailto:imamfirmansyah724@gmail.com">Email</a>
+      <a class="btn" href="https://linkedin.com/in/iam-fireman" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/iamfirmansyah" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </div>
 </header>
 
-<div class="numbers">
-  <div class="wrap">
-    <div class="num"><b>~450</b><span>routes in the API gateway I designed, across ~15 services</span></div>
-    <div class="num"><b>6+</b><span>partner integrations: insurers, payment gateways, pharmacy</span></div>
-    <div class="num"><b>6</b><span>developers I coordinate across backend, web and QA</span></div>
-    <div class="num"><b>~500K</b><span>users on the platform I build (company figure)</span></div>
-  </div>
-</div>
-
-<main>
-  <section class="sec" id="work">
-    <div class="wrap">
-      <div class="kicker">Case studies</div>
-      <h2>Problems I've owned in production</h2>
-      <p class="intro">The short version of what I'd talk about in a technical interview. Happy to go deeper on any of them.</p>
-
-      <article class="card case">
-        <div>
-          <h3>From an API gateway to a modular monolith</h3>
-          <p>I designed YesDok's API Gateway v4 to put ~15 services behind one front door. Over time it became clear the services all read and wrote the same MySQL database: we had a distributed monolith, with the cost of microservices and none of the isolation.</p>
-          <ul>
-            <li>Moved to <b>V5</b>, one modular monolith on Bun, Hono and TypeScript, where each module owns its tables.</li>
-            <li>Migrated route by route in strangler waves, with an ADR per decision, so mobile apps and partners kept their URLs.</li>
-            <li>Split runtime by job: API, realtime (Socket.IO) and a BullMQ worker on Valkey for the outbox, timers and PDFs.</li>
-          </ul>
-          <div class="stack">Bun · Hono · TypeScript · Drizzle · MySQL · BullMQ · Valkey · Socket.IO · LiveKit · Sentry</div>
-        </div>
-        <figure class="diagram">
-          <svg viewBox="0 0 520 330" role="img" aria-label="Before: API gateway in front of many services sharing one database. After: one modular monolith with API, realtime and worker apps.">
-            <style>
-              .t{font:600 12px 'Plus Jakarta Sans',Inter,sans-serif;fill:#15201a}
-              .s{font:500 10.5px 'JetBrains Mono',monospace;fill:#7d877f}
-              .h{font:700 11px 'JetBrains Mono',monospace;fill:#2f7a4d;letter-spacing:.06em}
-              .bad{font:600 10.5px 'Plus Jakarta Sans',Inter,sans-serif;fill:#b7791f}
-            </style>
-            <text x="10" y="18" class="h">BEFORE · V4</text>
-            <rect x="10" y="28" width="230" height="30" rx="7" fill="#fff" stroke="#c9c5b9"/>
-            <text x="125" y="47" text-anchor="middle" class="t">API Gateway v4 · ~450 routes</text>
-            <g fill="#fff" stroke="#c9c5b9">
-              <rect x="10" y="80" width="50" height="26" rx="6"/><rect x="70" y="80" width="50" height="26" rx="6"/><rect x="130" y="80" width="50" height="26" rx="6"/><rect x="190" y="80" width="50" height="26" rx="6"/>
-            </g>
-            <text x="125" y="122" text-anchor="middle" class="s">~15 services</text>
-            <g stroke="#c9c5b9"><line x1="35" y1="58" x2="35" y2="80"/><line x1="95" y1="58" x2="95" y2="80"/><line x1="155" y1="58" x2="155" y2="80"/><line x1="215" y1="58" x2="215" y2="80"/></g>
-            <g stroke="#b7791f" stroke-dasharray="3 3"><line x1="35" y1="106" x2="110" y2="160"/><line x1="95" y1="106" x2="118" y2="160"/><line x1="155" y1="106" x2="132" y2="160"/><line x1="215" y1="106" x2="140" y2="160"/></g>
-            <rect x="70" y="160" width="110" height="34" rx="8" fill="#fbf3e4" stroke="#b7791f"/>
-            <text x="125" y="181" text-anchor="middle" class="t">one shared MySQL</text>
-            <text x="125" y="214" text-anchor="middle" class="bad">68–88% table overlap → distributed monolith</text>
-
-            <line x1="262" y1="20" x2="262" y2="310" stroke="#e4e1d8"/>
-
-            <text x="282" y="18" class="h">AFTER · V5</text>
-            <rect x="282" y="28" width="228" height="30" rx="7" fill="#fff" stroke="#c9c5b9"/>
-            <text x="396" y="47" text-anchor="middle" class="t">nginx · same URLs for clients</text>
-            <line x1="396" y1="58" x2="396" y2="76" stroke="#2f7a4d"/>
-            <rect x="282" y="76" width="228" height="150" rx="10" fill="#e9f1ea" stroke="#2f7a4d"/>
-            <text x="294" y="94" class="h">MODULAR MONOLITH</text>
-            <g fill="#fff" stroke="#2f7a4d">
-              <rect x="294" y="104" width="64" height="40" rx="6"/><rect x="364" y="104" width="64" height="40" rx="6"/><rect x="434" y="104" width="64" height="40" rx="6"/>
-            </g>
-            <text x="326" y="121" text-anchor="middle" class="t">api</text><text x="326" y="136" text-anchor="middle" class="s">Hono</text>
-            <text x="396" y="121" text-anchor="middle" class="t">realtime</text><text x="396" y="136" text-anchor="middle" class="s">Socket.IO</text>
-            <text x="466" y="121" text-anchor="middle" class="t">worker</text><text x="466" y="136" text-anchor="middle" class="s">BullMQ</text>
-            <text x="294" y="166" class="s">modules own their tables:</text>
-            <text x="294" y="182" class="s">routes → service → repo</text>
-            <text x="294" y="206" class="s">pkgs: auth · billing · db · obs</text>
-            <rect x="300" y="250" width="90" height="30" rx="7" fill="#fff" stroke="#c9c5b9"/><text x="345" y="269" text-anchor="middle" class="t">MySQL</text>
-            <rect x="404" y="250" width="90" height="30" rx="7" fill="#fff" stroke="#c9c5b9"/><text x="449" y="269" text-anchor="middle" class="t">Valkey</text>
-            <g stroke="#2f7a4d"><line x1="345" y1="226" x2="345" y2="250"/><line x1="449" y1="226" x2="449" y2="250"/></g>
-            <text x="396" y="304" text-anchor="middle" class="s">migrated in strangler waves W0 → W4</text>
-          </svg>
-          <figcaption>Simplified. Legacy V2–V4 endpoints keep working while routes move to V5.</figcaption>
-        </figure>
-      </article>
-
-      <article class="card case">
-        <div>
-          <h3>Integrations where data must not leak</h3>
-          <p>Telemedicine only works if insurers, payment gateways and pharmacies trust you with patient and money data. I own these integrations end to end, from reading the partner's spec to handling their callbacks in production.</p>
-          <ul>
-            <li>Insurance: <b>Mandiri InHealth (FitAja)</b> and <b>IFG ONE</b>. Payments: <b>DOKU</b> and <b>Midtrans</b>. Pharmacy: <b>K24</b>. Notifications: <b>OneSignal</b>.</li>
-            <li>Requests signed with <b>HMAC-SHA512</b>; payloads protected with hybrid encryption (<b>AES-256-CBC</b> for data, <b>RSA</b> for the key).</li>
-            <li>Also the business side: requirements with partners, and reading the contract before it's signed. I once flagged billing and tax problems that way.</li>
-          </ul>
-          <div class="stack">Laravel · TypeScript · HMAC-SHA512 · AES-256-CBC · RSA · webhooks</div>
-        </div>
-        <figure class="diagram">
-          <svg viewBox="0 0 520 300" role="img" aria-label="Request flow: payload encrypted with a one-time AES key, the key encrypted with the partner's RSA public key, the request signed with HMAC-SHA512, then verified and decrypted by the partner.">
-            <style>
-              .t{font:600 12px 'Plus Jakarta Sans',Inter,sans-serif;fill:#15201a}
-              .s{font:500 10.5px 'JetBrains Mono',monospace;fill:#7d877f}
-              .h{font:700 11px 'JetBrains Mono',monospace;fill:#2f7a4d;letter-spacing:.06em}
-            </style>
-            <text x="10" y="18" class="h">ONE PARTNER REQUEST</text>
-            <rect x="10" y="34" width="150" height="230" rx="10" fill="#e9f1ea" stroke="#2f7a4d"/>
-            <text x="85" y="56" text-anchor="middle" class="t">YesDok backend</text>
-            <g fill="#fff" stroke="#2f7a4d">
-              <rect x="24" y="72" width="122" height="38" rx="6"/><rect x="24" y="122" width="122" height="38" rx="6"/><rect x="24" y="172" width="122" height="38" rx="6"/>
-            </g>
-            <text x="85" y="89" text-anchor="middle" class="t">1 · encrypt data</text><text x="85" y="103" text-anchor="middle" class="s">AES-256-CBC</text>
-            <text x="85" y="139" text-anchor="middle" class="t">2 · wrap the key</text><text x="85" y="153" text-anchor="middle" class="s">RSA public key</text>
-            <text x="85" y="189" text-anchor="middle" class="t">3 · sign request</text><text x="85" y="203" text-anchor="middle" class="s">HMAC-SHA512</text>
-            <text x="85" y="244" text-anchor="middle" class="s">retry · log · alert</text>
-
-            <line x1="160" y1="150" x2="350" y2="150" stroke="#15201a" stroke-width="1.4" marker-end="url(#a)"/>
-            <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15201a"/></marker></defs>
-            <text x="255" y="138" text-anchor="middle" class="s">HTTPS</text>
-            <text x="255" y="170" text-anchor="middle" class="s">encrypted data + signature</text>
-
-            <rect x="352" y="34" width="158" height="230" rx="10" fill="#fff" stroke="#c9c5b9"/>
-            <text x="431" y="56" text-anchor="middle" class="t">Partner</text>
-            <text x="431" y="74" text-anchor="middle" class="s">insurer / payment / pharmacy</text>
-            <g fill="#f6f5f0" stroke="#c9c5b9">
-              <rect x="366" y="92" width="130" height="34" rx="6"/><rect x="366" y="136" width="130" height="34" rx="6"/><rect x="366" y="180" width="130" height="34" rx="6"/>
-            </g>
-            <text x="431" y="114" text-anchor="middle" class="t">verify signature</text>
-            <text x="431" y="158" text-anchor="middle" class="t">unwrap key (RSA)</text>
-            <text x="431" y="202" text-anchor="middle" class="t">decrypt (AES)</text>
-            <text x="431" y="244" text-anchor="middle" class="s">callback → status update</text>
-          </svg>
-          <figcaption>The pattern, not any partner's actual spec.</figcaption>
-        </figure>
-      </article>
-
-      <article class="card case">
-        <div>
-          <h3>Keeping production up, with a small team</h3>
-          <p>There's no separate SRE team, so production is part of the job. I led the recovery when we were hit by ransomware, and I handle the day-to-day: Nginx and SSL renewals, Sentry alerts, queue workers that get stuck.</p>
-          <ul>
-            <li>Learned the hard way that a worker can fail quietly; now queue age and backlog are things I monitor, not just errors.</li>
-            <li>Working down push-notification cost: OneSignal moved to MAU-based pricing, plus a cleanup script for inactive subscribers.</li>
-            <li>Agentic development with Claude Code, with guardrails: an ADR per decision, lint, types and tests green before merge.</li>
-          </ul>
-          <div class="stack">Nginx · certbot · Sentry · BullMQ · Laravel queue · Claude Code</div>
-        </div>
-        <figure class="diagram">
-          <svg viewBox="0 0 520 250" role="img" aria-label="Incident loop: detect, mitigate, find the root cause, prevent.">
-            <style>
-              .t{font:600 13px 'Plus Jakarta Sans',Inter,sans-serif;fill:#15201a}
-              .s{font:500 10.5px 'JetBrains Mono',monospace;fill:#7d877f}
-              .h{font:700 11px 'JetBrains Mono',monospace;fill:#2f7a4d;letter-spacing:.06em}
-            </style>
-            <text x="10" y="18" class="h">HOW I HANDLE INCIDENTS</text>
-            <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f7a4d"/></marker></defs>
-            <g fill="#fff" stroke="#2f7a4d">
-              <rect x="20" y="46" width="200" height="60" rx="10"/><rect x="300" y="46" width="200" height="60" rx="10"/>
-              <rect x="300" y="160" width="200" height="60" rx="10"/><rect x="20" y="160" width="200" height="60" rx="10"/>
-            </g>
-            <text x="120" y="72" text-anchor="middle" class="t">1 · Detect</text><text x="120" y="91" text-anchor="middle" class="s">Sentry · logs · queue age</text>
-            <text x="400" y="72" text-anchor="middle" class="t">2 · Mitigate first</text><text x="400" y="91" text-anchor="middle" class="s">rollback · disable · tell people</text>
-            <text x="400" y="186" text-anchor="middle" class="t">3 · Root cause</text><text x="400" y="205" text-anchor="middle" class="s">timeline · evidence</text>
-            <text x="120" y="186" text-anchor="middle" class="t">4 · Prevent</text><text x="120" y="205" text-anchor="middle" class="s">alert · test · runbook</text>
-            <g stroke="#2f7a4d" stroke-width="1.4" fill="none">
-              <line x1="220" y1="76" x2="296" y2="76" marker-end="url(#b)"/>
-              <line x1="400" y1="106" x2="400" y2="156" marker-end="url(#b)"/>
-              <line x1="300" y1="190" x2="224" y2="190" marker-end="url(#b)"/>
-              <line x1="120" y1="160" x2="120" y2="110" marker-end="url(#b)"/>
-            </g>
-          </svg>
-        </figure>
-      </article>
+<main class="wrap">
+  <div class="explorer" id="explorer">
+    <div class="ex-bar">
+      <div class="ex-title">yesdok/backend-architecture.svg <span>· the system I build. Click any box.</span></div>
+      <div class="seg" role="group" aria-label="Architecture version">
+        <button id="btnV4" aria-pressed="false">V4 · before</button>
+        <button id="btnV5" aria-pressed="true">V5 · now</button>
+      </div>
+      <button class="btn dark" id="btnTrace">▶ Trace a consultation</button>
     </div>
-  </section>
+    <div class="ex-body">
+      <div class="stage">
+        <svg id="svg" viewBox="0 0 1000 600" role="img" aria-label="Interactive architecture diagram"></svg>
+        <div class="legend">
+          <span style="--c: var(--blue-soft)">client</span>
+          <span style="--c: var(--green-soft)">core (mine)</span>
+          <span style="--c: var(--violet-soft)">data</span>
+          <span style="--c: var(--amber-soft)">partner / external</span>
+        </div>
+        <div class="hint" id="hint">↖ click a box · press ▶ to follow one request<span class="swipe"> · swipe ↔</span></div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="fact-card"><b>Senior / Lead Backend</b><span>role I'm looking for</span></div>
+    <div class="fact-card"><b>7 years</b><span>5+ at YesDok, promoted to Lead</span></div>
+    <div class="fact-card"><b>~450 routes</b><span>API gateway I designed</span></div>
+    <div class="fact-card"><b>6 developers</b><span>coordinated across BE, web, QA</span></div>
+    <div class="fact-card"><b>January 2027</b><span>hybrid Jakarta or remote</span></div>
+  </div>
 
   <section class="sec" id="experience">
-    <div class="wrap">
-      <div class="kicker">Experience</div>
-      <h2>Frontend → full stack → backend → lead</h2>
-      <p class="intro">Seven years, mostly in healthtech. Having built frontends first is why I care about APIs that are pleasant to use.</p>
-
-      <div class="exp">
-        <div class="when">2021 — present</div>
-        <div>
-          <h3>Lead Backend Developer</h3>
+    <div class="kicker">Experience</div>
+    <h2>Frontend → full stack → backend → lead</h2>
+    <div class="two">
+      <div class="card">
+        <div class="job">
+          <div class="job-head"><h3>Lead Backend Developer</h3><span class="when">2021 — now</span></div>
           <div class="org">PT YesDok Indonesia · telemedicine · promoted from Backend Developer</div>
           <ul>
             <li><b>Architecture:</b> designed API Gateway v4 (~450 routes, ~15 services); contributed to and now maintain V5, a modular monolith on Bun, Hono and TypeScript.</li>
-            <li><b>Integrations:</b> own insurer, payment, pharmacy and notification integrations with HMAC-SHA512 signing and AES-256 + RSA encryption.</li>
-            <li><b>Operations:</b> led recovery from a ransomware incident; run Nginx, SSL, Sentry and queue workers.</li>
-            <li><b>Leadership:</b> led 3 backend engineers including performance reviews; now coordinate 6 developers across backend, web and QA.</li>
-            <li><b>Product:</b> cover PM/BA work with no dedicated PM or BA: requirements, specs, backlog, partner contracts.</li>
+            <li><b>Integrations:</b> insurers (Mandiri InHealth, IFG ONE), payments (DOKU, Midtrans), pharmacy (K24), push (OneSignal), with HMAC-SHA512 and AES-256 + RSA.</li>
+            <li><b>Operations:</b> led recovery from a ransomware incident; Nginx, SSL, Sentry, queue workers.</li>
+            <li><b>People &amp; product:</b> led 3 engineers incl. performance reviews; now coordinate 6 developers and cover PM/BA work.</li>
           </ul>
         </div>
       </div>
-      <div class="exp">
-        <div class="when">2020 — 2021</div>
-        <div>
-          <h3>Full Stack Developer</h3>
+      <div class="card">
+        <div class="job">
+          <div class="job-head"><h3>Full Stack Developer</h3><span class="when">2020 — 2021</span></div>
           <div class="org">Inovasi Alfatih Maulana</div>
-          <ul><li>Built client web apps end to end with Laravel and Vue.js: REST APIs, database design, admin dashboards.</li></ul>
+          <ul><li>Client web apps end to end with Laravel and Vue.js.</li></ul>
         </div>
-      </div>
-      <div class="exp">
-        <div class="when">2019 — 2020</div>
-        <div>
-          <h3>Frontend Developer</h3>
+        <div class="job">
+          <div class="job-head"><h3>Frontend Developer</h3><span class="when">2019 — 2020</span></div>
           <div class="org">WIR Group · Jakarta</div>
-          <ul><li>Built Vue.js interfaces with product and backend teams.</li></ul>
+          <ul><li>Vue.js interfaces with product and backend teams.</li></ul>
         </div>
-      </div>
-      <div class="exp">
-        <div class="when">2020 — 2024</div>
-        <div>
-          <h3>B.Sc. Computer Science</h3>
+        <div class="job">
+          <div class="job-head"><h3>B.Sc. Computer Science</h3><span class="when">2020 — 2024</span></div>
           <div class="org">STTI NIIT I-Tech · Jakarta</div>
-          <ul><li>Studied while working. Thesis: an RFID and QR-code attendance system, built for and used at YesDok.</li></ul>
+          <ul><li>Thesis: RFID and QR-code attendance system, built for YesDok.</li></ul>
         </div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="projects">
-    <div class="wrap">
-      <div class="kicker">Projects</div>
-      <h2>Built on my own time</h2>
-      <p class="intro">Products I designed and shipped myself, plus practice I keep public.</p>
-      <div class="projects">
-        <a class="card proj" href="https://yukpuncak.com" target="_blank" rel="noopener">
-          <div class="tagline">Live product</div>
-          <h3>YukPuncak</h3>
-          <p>Villa booking for the Puncak area: search by date and guests, filters by type and amenities, weekday and weekend pricing, and a partner flow for villa owners. Web plus iOS and Android apps.</p>
-          <div class="foot"><span class="tech">Next.js · mobile apps</span><span class="go">yukpuncak.com →</span></div>
-        </a>
-        <a class="card proj" href="https://finance-private.vercel.app/dashboard" target="_blank" rel="noopener">
-          <div class="tagline">Live product</div>
-          <h3>WealthWise</h3>
-          <p>Personal finance and wealth management with action plans. Mobile-first, installable, every query scoped to the signed-in user, and nothing deploys unless the verify script passes.</p>
-          <div class="foot"><span class="tech">Next.js · MongoDB · Vercel</span><span class="go">Open app →</span></div>
-        </a>
-        <div class="card proj">
-          <div class="tagline">AI system · private</div>
-          <h3>Gold (XAUUSD) trading analytics</h3>
-          <p>A 24/7 analytics and trading assistant: a Python engine on M5 candles, Claude models for the analysis, a MetaTrader 5 EA for execution, SQLite decision logs and Telegram alerts. Risk limits live in code, outside the model.</p>
-          <div class="foot"><span class="tech">Python · Claude API · MetaTrader 5 · SQLite</span><span class="go">On request</span></div>
-        </div>
-        <a class="card proj" href="https://github.com/iamfirmansyah" target="_blank" rel="noopener">
-          <div class="tagline">Practice · Java</div>
-          <h3>One API, Spring Boot and Quarkus</h3>
-          <p>The same trades API in two Java frameworks with the same test suite: JPA, validation, and correct 201/400/404/405 behaviour.</p>
-          <div class="foot"><span class="tech">Java 21 · Spring Boot · Quarkus · JUnit</span><span class="go">GitHub →</span></div>
-        </a>
+    <div class="kicker">Side projects</div>
+    <h2>Built and shipped on my own</h2>
+    <div class="two">
+      <a class="card proj" href="https://yukpuncak.com" target="_blank" rel="noopener">
+        <span class="kind2">Live product</span>
+        <h3>YukPuncak</h3>
+        <p>Villa booking for the Puncak area: search by date and guests, filters by type and amenities, weekday and weekend pricing, a partner flow for owners, plus iOS and Android apps.</p>
+        <div class="foot"><span>Next.js · mobile apps</span><b>yukpuncak.com →</b></div>
+      </a>
+      <a class="card proj" href="https://finance-private.vercel.app/dashboard" target="_blank" rel="noopener">
+        <span class="kind2">Live product</span>
+        <h3>WealthWise</h3>
+        <p>Personal finance and wealth management with action plans. Mobile-first and installable; every query is scoped to the signed-in user, and nothing deploys unless the verify script passes.</p>
+        <div class="foot"><span>Next.js · MongoDB · Vercel</span><b>Open app →</b></div>
+      </a>
+      <div class="card proj">
+        <span class="kind2">AI system · private</span>
+        <h3>Gold (XAUUSD) trading analytics</h3>
+        <p>Runs 24/7: a Python engine on M5 candles, Claude models for analysis, a MetaTrader 5 EA for execution, SQLite decision logs and Telegram alerts. Risk limits are enforced in code, outside the model.</p>
+        <div class="foot"><span>Python · Claude API · MT5 · SQLite</span><b>Demo on request</b></div>
       </div>
+      <a class="card proj" href="https://github.com/iamfirmansyah" target="_blank" rel="noopener">
+        <span class="kind2">Practice · Java</span>
+        <h3>One API in Spring Boot and Quarkus</h3>
+        <p>The same trades API in two Java frameworks with the same test suite: JPA, validation, and correct 201/400/404/405 behaviour.</p>
+        <div class="foot"><span>Java 21 · Spring Boot · Quarkus · JUnit</span><b>GitHub →</b></div>
+      </a>
     </div>
   </section>
 
   <section class="sec" id="skills">
-    <div class="wrap">
-      <div class="kicker">Skills</div>
-      <h2>What I use, and what I'm adding</h2>
-      <p class="intro">Split honestly: the left column is production experience, the right is hands-on through projects.</p>
-      <table class="skill-table">
-        <thead><tr><th>Area</th><th>In production</th><th>Hands-on / learning now</th></tr></thead>
-        <tbody>
-          <tr><td>Languages</td><td>PHP, TypeScript, JavaScript, Go, SQL</td><td class="learn">Java 21, Python</td></tr>
-          <tr><td>Backend</td><td>Laravel, Lumen, Hono on Bun, NestJS, Node.js, Next.js</td><td class="learn">Spring Boot, Quarkus</td></tr>
-          <tr><td>Data &amp; async</td><td>MySQL, PostgreSQL, MongoDB, Redis/Valkey, Drizzle, BullMQ, Laravel queue, outbox</td><td class="learn">Kafka</td></tr>
-          <tr><td>APIs &amp; security</td><td>REST design, API gateway, Socket.IO, LiveKit (WebRTC), HMAC, AES-256, RSA, JWT</td><td class="learn">gRPC</td></tr>
-          <tr><td>Infra &amp; ops</td><td>Linux, Nginx, Docker, GitHub Actions, Vercel, Sentry, SSL</td><td class="learn">AWS, Kubernetes, ArgoCD, Datadog</td></tr>
-          <tr><td>AI engineering</td><td>Claude Code, agentic workflows, MCP</td><td class="learn">LLM apps with the Claude API</td></tr>
-        </tbody>
-      </table>
+    <div class="kicker">Skills</div>
+    <h2>In production vs. learning now</h2>
+    <table class="skills">
+      <thead><tr><th>Area</th><th>In production</th><th>Hands-on / learning now</th></tr></thead>
+      <tbody>
+        <tr><td>Languages</td><td>PHP, TypeScript, JavaScript, Go, SQL</td><td class="learn">Java 21, Python</td></tr>
+        <tr><td>Backend</td><td>Laravel, Lumen, Hono on Bun, NestJS, Node.js, Next.js</td><td class="learn">Spring Boot, Quarkus</td></tr>
+        <tr><td>Data &amp; async</td><td>MySQL, PostgreSQL, MongoDB, Redis/Valkey, Drizzle, BullMQ, Laravel queue, outbox</td><td class="learn">Kafka</td></tr>
+        <tr><td>APIs &amp; security</td><td>REST design, API gateway, Socket.IO, LiveKit, HMAC-SHA512, AES-256, RSA, JWT</td><td class="learn">gRPC</td></tr>
+        <tr><td>Infra &amp; ops</td><td>Linux, Nginx, Docker, GitHub Actions, Vercel, Sentry, SSL</td><td class="learn">AWS, Kubernetes, ArgoCD, Datadog</td></tr>
+        <tr><td>AI engineering</td><td>Claude Code, agentic workflows, MCP</td><td class="learn">LLM apps with the Claude API</td></tr>
+      </tbody>
+    </table>
+  </section>
 
-      <div class="principles">
-        <div class="card"><h3>Decide on paper first</h3><p>Every significant change gets a short ADR. It makes reviews faster and keeps the next person from guessing.</p></div>
-        <div class="card"><h3>Don't break clients</h3><p>Old endpoints keep working; new behaviour goes to a new route. Mobile apps and partners move on their own schedule.</p></div>
-        <div class="card"><h3>AI, with guardrails</h3><p>I build fast with agents, and nothing merges until lint, types and tests are green and I've checked the claims myself.</p></div>
+  <section class="cta-end" id="contact">
+    <div class="card">
+      <div>
+        <h2>Hiring a backend engineer?</h2>
+        <p>Senior or Lead Backend, from January 2027. Healthtech, insurance, payments or fintech. Jakarta hybrid or remote.</p>
+      </div>
+      <div class="actions">
+        <a class="btn green" href="mailto:imamfirmansyah724@gmail.com">imamfirmansyah724@gmail.com</a>
+        <a class="btn" href="Imam-Firmansyah-CV.pdf" target="_blank" rel="noopener">Download CV</a>
       </div>
     </div>
   </section>
+
+  <footer><span>© 2026 Imam Firmansyah</span><span class="mono">"Mulai aja dulu."</span></footer>
 </main>
 
-<section class="contact" id="contact">
-  <div class="wrap">
-    <h2>Hiring a backend engineer?</h2>
-    <p>I'm looking for a Senior or Lead Backend role from January 2027, ideally in healthtech, insurance, payments or fintech. Jakarta hybrid or remote.</p>
-    <div class="cta">
-      <a class="btn solid" href="mailto:imamfirmansyah724@gmail.com">imamfirmansyah724@gmail.com</a>
-      <a class="btn" href="Imam-Firmansyah-CV.pdf" target="_blank" rel="noopener">Download CV</a>
-      <a class="btn" href="https://linkedin.com/in/iam-fireman" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-</section>
+<script>
+(() => {
+  const C = { client: 'var(--blue-soft)', core: 'var(--green-soft)', data: 'var(--violet-soft)', ext: 'var(--amber-soft)', legacy: 'var(--amber-soft)', bad: 'var(--red-soft)' };
+  const KIND = { client: 'Client', core: 'Core · built & maintained by me', data: 'Data', ext: 'Partner / external', legacy: 'Legacy', bad: 'The problem' };
 
-<footer>
-  <div class="wrap"><span>© 2026 Imam Firmansyah · Bogor, Indonesia</span><span>“Mulai aja dulu.”</span></div>
-</footer>
+  // ---------- node content ----------
+  const INFO = {
+    intro: { kind: 'core', title: 'This is the system I work on', body: [
+      'YesDok is an Indonesian telemedicine platform: patients consult doctors by video or chat, insurers can cover it, prescriptions go to pharmacies for delivery. Nearly 500K users and 6,000+ doctors by the company\'s count.',
+      'I\'m the backend lead. Click any box to see what it does and what I did there, switch to <b>V4</b> to see where we came from, or press <b>▶ Trace a consultation</b>.'],
+      facts: [['7 yrs', 'software engineering, 5+ on this system'], ['~450', 'routes in the gateway I designed']] },
+    patient: { kind: 'client', title: 'Patient app', sub: 'iOS · Android · web', body: ['Patients book consultations, chat and video-call doctors, pay or use insurance, and order medicine.'],
+      did: ['Old app versions keep working: existing endpoints are never changed, new behaviour gets a new route, and old versions are retired through forced updates.'] },
+    doctor: { kind: 'client', title: 'Doctor app', sub: 'mobile · web', body: ['Doctors receive consultation requests in real time, chat, run video sessions and write prescriptions.'] },
+    partners: { kind: 'client', title: 'Partner systems', sub: "insurers' own apps", body: ['Insurance partners call our APIs from their own apps. Their URLs must never change, even while we rebuild what sits behind them.'],
+      did: ['nginx routes their existing URLs to V5 once a route is migrated, so partners never had to redeploy.'] },
+    nginx: { kind: 'core', title: 'nginx · edge router', sub: 'strangler switch', body: ['The single entry point. Each route goes either to the new V5 app or to the legacy stack, so we can migrate one route at a time.'],
+      did: ['Route-by-route migration in waves (W0 → W4), keeping URLs stable for apps and partners.', 'Own the boring-but-critical bits: SSL certificates (certbot renewals), proxy config.'], stack: 'Nginx · certbot · Linux' },
+    api: { kind: 'core', title: 'V5 api', sub: 'Hono · Bun · TS', body: ['The HTTP side of the modular monolith. Each domain is a module: routes → service → repo, and only a module\'s repo may touch its tables.'],
+      did: ['Contributed to the V5 design and now maintain it.', 'One ADR per decision; lint, typecheck and tests must be green before merge.', 'Response formats kept compatible with V2/V3 clients where V5 replaces old endpoints.'], stack: 'Bun · Hono · TypeScript · Drizzle ORM · bun test' },
+    realtime: { kind: 'core', title: 'V5 realtime', sub: 'Socket.IO', body: ['Pushes consultation events and chat to patients and doctors as they happen.'], stack: 'Socket.IO · Node' },
+    worker: { kind: 'core', title: 'V5 worker', sub: 'BullMQ on Valkey', body: ['Everything that shouldn\'t block a request: the transactional outbox, timers, retention jobs, PDF rendering, notifications.'],
+      did: ['Learned the hard way that a worker can fail quietly: queue backlog and job age are things to alert on, not just errors.'], stack: 'BullMQ · Valkey · outbox pattern' },
+    mysql: { kind: 'data', title: 'MySQL', sub: '278 tables', body: ['The main database, shared with the legacy stack during the migration.'],
+      did: ['Schema changes go through a separate, append-only migration repo and are deployed before the code that needs them.'], stack: 'MySQL · migrations repo · Drizzle' },
+    valkey: { kind: 'data', title: 'Valkey', sub: 'queues · cache', body: ['Redis-compatible store behind BullMQ queues and caching.'] },
+    insurers: { kind: 'ext', title: 'Insurers', sub: 'Mandiri InHealth · IFG ONE', body: ['Insurance-covered consultations depend on these integrations working and on patient data staying private.'],
+      did: ['Own the integrations end to end, from the partner\'s spec to production callbacks.', 'Requests signed with HMAC-SHA512; payloads encrypted with AES-256-CBC, the key wrapped with the partner\'s RSA public key.', 'Read partnership contracts before signing; once flagged billing and tax problems.'], stack: 'HMAC-SHA512 · AES-256-CBC · RSA' },
+    payments: { kind: 'ext', title: 'Payment gateways', sub: 'DOKU · Midtrans', body: ['Patients who pay themselves go through these gateways; their callbacks tell us a payment really happened.'],
+      did: ['Integrated both gateways and their payment callbacks.'] },
+    pharmacy: { kind: 'ext', title: 'Pharmacy delivery', sub: 'K24', body: ['Prescriptions written in a consultation are sent on for delivery.'] },
+    push: { kind: 'ext', title: 'Push notifications', sub: 'OneSignal', body: ['Reminders and status updates to patients and doctors.'],
+      did: ['Working down notification cost: moved to MAU-based pricing and wrote a cleanup script for inactive subscribers.'] },
+    video: { kind: 'ext', title: 'Video consultations', sub: 'LiveKit (WebRTC)', body: ['The actual doctor–patient video call. Our backend issues access and tracks the session.'], stack: 'LiveKit · WebRTC' },
+    sentry: { kind: 'ext', title: 'Monitoring', sub: 'Sentry · logs', body: ['Errors from api, realtime and worker end up here.'],
+      did: ['Led the recovery when we were hit by ransomware.', 'Incident routine: detect → mitigate first → root cause → prevent (alert, test, runbook).'] },
+    legacy: { kind: 'legacy', title: 'Legacy V2–V4', sub: 'Laravel / Lumen services', body: ['Still serving routes that haven\'t moved yet. Their contracts are frozen: only critical bug fixes, all new behaviour goes to V5.'] },
+    gateway: { kind: 'core', title: 'API Gateway v4', sub: '~450 routes', body: ['I designed and built this gateway to put ~15 services behind one front door with shared auth and routing.'],
+      did: ['One entry point for apps and partners.', 'It also made the problem below visible: every service it fronted talked to the same database.'], facts: [['~450', 'routes'], ['~15', 'services behind it']] },
+    services: { kind: 'core', title: '~15 services', sub: 'Laravel · Lumen · NestJS · Go', body: ['Looked like microservices: separate repos, separate deploys. Every new feature became a new repo registered in the gateway.'] },
+    shared: { kind: 'bad', title: 'One shared MySQL', sub: '68–88% table overlap', body: ['The services read and wrote the same tables. A schema change in one could break another, and deploys weren\'t really independent: a distributed monolith.'],
+      did: ['Spotting this is what started V5: keep the code in one modular codebase where each module owns its tables, instead of pretending to be microservices.'] },
+  };
+
+  // ---------- layouts ----------
+  const V5 = {
+    nodes: [
+      ['patient', 300, 30, 150, 50], ['doctor', 470, 30, 150, 50], ['partners', 640, 30, 170, 50],
+      ['nginx', 430, 125, 220, 50],
+      ['api', 268, 252, 145, 54], ['realtime', 428, 252, 145, 54], ['worker', 588, 252, 145, 54],
+      ['legacy', 790, 255, 195, 54],
+      ['video', 10, 236, 205, 48], ['insurers', 10, 308, 205, 48], ['payments', 10, 380, 205, 48], ['pharmacy', 10, 452, 205, 48],
+      ['mysql', 300, 425, 145, 50], ['valkey', 470, 425, 145, 50], ['push', 640, 425, 170, 50],
+      ['sentry', 830, 400, 155, 50],
+    ],
+    groups: [{ x: 252, y: 214, w: 497, h: 108, cls: 'group-box', label: 'V5 · MODULAR MONOLITH', lc: 'group-lbl' }],
+    edges: [['patient', 'nginx'], ['doctor', 'nginx'], ['partners', 'nginx'], ['nginx', 'api'], ['nginx', 'realtime'], ['nginx', 'legacy'],
+      ['api', 'mysql'], ['worker', 'valkey'], ['worker', 'mysql'],
+      ['api', 'video'], ['api', 'insurers'], ['api', 'payments'], ['api', 'pharmacy'], ['worker', 'push'], ['worker', 'sentry']],
+  };
+  const V4 = {
+    nodes: [
+      ['patient', 300, 30, 150, 50], ['doctor', 470, 30, 150, 50], ['partners', 640, 30, 170, 50],
+      ['gateway', 400, 125, 280, 54],
+      ['services', 425, 245, 230, 50],
+      ['shared', 440, 430, 200, 56],
+    ],
+    groups: [],
+    deco: true,
+    edges: [['patient', 'gateway'], ['doctor', 'gateway'], ['partners', 'gateway'], ['gateway', 'services']],
+  };
+
+  const TRACE = [
+    ['patient', 'nginx', 'Patient books an insurance-covered consultation in the app.'],
+    ['nginx', 'api', 'The route is already migrated, so nginx sends it to V5. Partners and apps never see the switch.'],
+    ['api', 'insurers', 'Coverage goes through the insurer: request signed with HMAC-SHA512, payload encrypted with AES-256 + RSA.'],
+    ['api', 'mysql', 'The consultation and an outbox entry are saved in one transaction, so nothing is lost if a step after this fails.'],
+    ['worker', 'push', 'The worker picks up the outbox job and sends the notifications.'],
+    ['nginx', 'realtime', 'The doctor gets the request live over Socket.IO.'],
+    ['api', 'video', 'Both join the video consultation on LiveKit.'],
+    ['worker', 'sentry', 'If anything along the way fails, it shows up in Sentry and the job is retried instead of silently dropped.'],
+  ];
+
+  const svg = document.getElementById('svg');
+  const panel = document.getElementById('panel');
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+
+  let mode = 'v5', active = null, tracing = false, traceTimer = null;
+  const views = {};
+
+  function centerEdge(a, b) {
+    const ax = a[1] + a[3] / 2, ay = a[2] + a[4] / 2, bx = b[1] + b[3] / 2, by = b[2] + b[4] / 2;
+    const clip = (n, cx, cy, tx, ty) => {
+      const dx = tx - cx, dy = ty - cy, hw = n[3] / 2 + 2, hh = n[4] / 2 + 2;
+      const s = Math.min(Math.abs(hw / (dx || 1e-6)), Math.abs(hh / (dy || 1e-6)));
+      return [cx + dx * s, cy + dy * s];
+    };
+    const p = clip(a, ax, ay, bx, by), q = clip(b, bx, by, ax, ay);
+    return `M${p[0].toFixed(1)},${p[1].toFixed(1)} L${q[0].toFixed(1)},${q[1].toFixed(1)}`;
+  }
+
+  function build(name, L) {
+    const g = el('g', { class: 'view' + (name === mode ? '' : ' hidden') }, svg);
+    const byId = Object.fromEntries(L.nodes.map((n) => [n[0], n]));
+    for (const gr of L.groups) { el('rect', { x: gr.x, y: gr.y, width: gr.w, height: gr.h, rx: 14, class: gr.cls }, g); const t = el('text', { x: gr.x + 12, y: gr.y + 18, class: gr.lc }, g); t.textContent = gr.label; }
+    const lg = byId.legacy; if (lg) { el('rect', { x: lg[1] - 8, y: lg[2] - 26, width: lg[3] + 16, height: lg[4] + 34, rx: 14, class: 'legacy-box' }, g); const t = el('text', { x: lg[1], y: lg[2] - 10, class: 'legacy-lbl' }, g); t.textContent = 'NOT MIGRATED YET'; }
+    const edgeEls = {};
+    const eg = el('g', {}, g);
+    for (const [a, b] of L.edges) { const p = el('path', { d: centerEdge(byId[a], byId[b]), class: 'edge' }, eg); edgeEls[a + '>' + b] = p; edgeEls[b + '>' + a] = p; }
+    if (L.deco) {
+      // services fan out to the shared DB
+      const s = byId.services, d = byId.shared;
+      const mini = el('g', {}, g);
+      for (let i = 0; i < 6; i++) { const x = 238 + i * 105; el('rect', { x, y: 336, width: 80, height: 28, rx: 6, fill: '#fff', stroke: '#141a16', 'stroke-width': 1.2 }, mini); const t = el('text', { x: x + 40, y: 354, 'text-anchor': 'middle', class: 'node sub', style: 'font:500 10.5px JetBrains Mono,monospace;fill:#868e88' }, mini); t.textContent = ['consult', 'billing', 'partner', 'doctor', 'notif', '+10 more'][i];
+        el('path', { d: `M${x + 40},${364} L${d[1] + d[3] / 2 + (i - 2.5) * 22},${d[2]}`, class: 'edge bad' }, eg);
+        el('path', { d: `M${s[1] + s[3] / 2},${s[2] + s[4]} L${x + 40},336`, class: 'edge' }, eg); }
+      const n1 = el('text', { x: 660, y: 455, class: 'note' }, g); n1.textContent = '← every service reads & writes';
+      const n2 = el('text', { x: 660, y: 473, class: 'note' }, g); n2.textContent = '   the same tables';
+      const n3 = el('text', { x: 695, y: 157, class: 'note', style: 'fill:#1f6b3f' }, g); n3.textContent = '← designed & built by me';
+    }
+    const nodeEls = {};
+    for (const n of L.nodes) {
+      const [id, x, y, w, h] = n; const info = INFO[id];
+      const ng = el('g', { class: 'node' + (info.kind === 'bad' ? ' warn' : ''), tabindex: 0, role: 'button', 'aria-label': info.title, 'data-id': id }, g);
+      el('rect', { x: x + 3, y: y + 3, width: w, height: h, rx: 10, class: 'shadow' }, ng);
+      el('rect', { x, y, width: w, height: h, rx: 10, class: 'box' }, ng);
+      el('rect', { x: x + 8, y: y + 8, width: 8, height: h - 16, rx: 3, fill: C[info.kind], stroke: '#141a16', 'stroke-width': 1, class: 'tag' }, ng);
+      const t = el('text', { x: x + 24, y: y + (info.sub ? h / 2 - 2 : h / 2 + 5), class: 'lbl' }, ng); t.textContent = info.title.replace(/^V5 /, '');
+      if (info.sub) { const s = el('text', { x: x + 24, y: y + h / 2 + 13, class: 'sub' }, ng); s.textContent = info.sub; }
+      ng.addEventListener('click', () => { stopTrace(); select(id); });
+      ng.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stopTrace(); select(id); } });
+      nodeEls[id] = ng;
+    }
+    const pk = el('circle', { r: 7, class: 'packet', style: 'display:none' }, g);
+    views[name] = { g, nodeEls, edgeEls, L, pk, byId };
+  }
+
+  function render(id, extra) {
+    const i = INFO[id];
+    const k = { client: 'var(--blue-soft)', core: 'var(--green-soft)', data: 'var(--violet-soft)', ext: 'var(--amber-soft)', legacy: 'var(--amber-soft)', bad: 'var(--red-soft)' }[i.kind];
+    let h = '';
+    if (extra) h += `<div class="step">${extra}</div>`;
+    h += `<span class="kind" style="--k:${k}">${KIND[i.kind]}</span><h2>${i.title}</h2>`;
+    for (const p of i.body) h += `<p>${p}</p>`;
+    if (i.facts) for (const [b, s] of i.facts) h += `<div class="fact"><b>${b}</b><span>${s}</span></div>`;
+    if (i.did) h += `<h4>What I did</h4><ul>${i.did.map((d) => `<li>${d}</li>`).join('')}</ul>`;
+    if (i.stack) h += `<div class="stack">${i.stack}</div>`;
+    if (id === 'intro') {
+      h += `<h4>Start here</h4><div class="chips">` + [['gateway', 'V4 gateway', 'v4'], ['shared', 'Why we rebuilt', 'v4'], ['api', 'V5 api', 'v5'], ['insurers', 'Insurer integrations', 'v5'], ['worker', 'Queues', 'v5'], ['sentry', 'Incidents', 'v5']]
+        .map(([n, l, m]) => `<button data-go="${n}" data-mode="${m}">${l}</button>`).join('') + `</div>`;
+    }
+    panel.innerHTML = h;
+    panel.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { setMode(b.dataset.mode); select(b.dataset.go); }));
+  }
+
+  function highlight(id, edgeKey) {
+    const v = views[mode];
+    const neighbors = new Set([id]);
+    for (const [a, b] of v.L.edges) { if (a === id) neighbors.add(b); if (b === id) neighbors.add(a); }
+    for (const [nid, ng] of Object.entries(v.nodeEls)) { ng.classList.toggle('active', nid === id); ng.classList.toggle('dim', id && !neighbors.has(nid)); }
+    for (const [a, b] of v.L.edges) { const p = v.edgeEls[a + '>' + b]; const hot = edgeKey ? edgeKey === a + '>' + b || edgeKey === b + '>' + a : id && (a === id || b === id); p.classList.toggle('hot', !!hot); p.classList.toggle('dim', !!id && !hot); }
+  }
+
+  function select(id) { active = id; render(id); highlight(id); document.getElementById('hint').style.display = 'none'; }
+
+  function setMode(m) {
+    if (m === mode) return;
+    stopTrace(); mode = m;
+    for (const [n, v] of Object.entries(views)) v.g.classList.toggle('hidden', n !== m);
+    document.getElementById('btnV4').setAttribute('aria-pressed', m === 'v4');
+    document.getElementById('btnV5').setAttribute('aria-pressed', m === 'v5');
+    highlight(null);
+    render(m === 'v4' ? 'shared' : 'intro');
+  }
+
+  function animate(pathEl, pk, reverse, done) {
+    const len = pathEl.getTotalLength(); const t0 = performance.now(); const dur = 900;
+    pk.style.display = '';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tick = (t) => {
+      let k = Math.min(1, (t - t0) / dur); if (reduce) k = 1;
+      const pt = pathEl.getPointAtLength((reverse ? 1 - k : k) * len); pk.setAttribute('cx', pt.x); pk.setAttribute('cy', pt.y);
+      if (k < 1 && tracing) requestAnimationFrame(tick); else done && done();
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function runTrace(i = 0) {
+    const v = views.v5;
+    if (!tracing) return;
+    if (i >= TRACE.length) { stopTrace(); render('intro'); return; }
+    const [a, b, text] = TRACE[i];
+    const key = a + '>' + b; const path = v.edgeEls[key];
+    const reverse = !v.L.edges.some(([x, y]) => x === a && y === b);
+    highlight(b, key);
+    render(b, `STEP ${i + 1}/${TRACE.length} (simplified) · ${text}`);
+    animate(path, v.pk, reverse, () => { traceTimer = setTimeout(() => runTrace(i + 1), 2600); });
+  }
+  function stopTrace() {
+    tracing = false; clearTimeout(traceTimer);
+    const b = document.getElementById('btnTrace'); b.textContent = '▶ Trace a consultation';
+    if (views.v5) views.v5.pk.style.display = 'none';
+  }
+
+  build('v4', V4); build('v5', V5);
+  const st = document.querySelector('.stage'); if (st.scrollWidth > st.clientWidth) st.scrollLeft = (st.scrollWidth - st.clientWidth) * 0.4;
+  render('intro');
+  document.getElementById('btnV4').onclick = () => setMode('v4');
+  document.getElementById('btnV5').onclick = () => setMode('v5');
+  document.getElementById('btnTrace').onclick = () => {
+    if (tracing) { stopTrace(); highlight(null); render('intro'); return; }
+    setMode('v5'); tracing = true; document.getElementById('btnTrace').textContent = '■ Stop trace'; document.getElementById('hint').style.display = 'none'; runTrace(0);
+  };
+})();
+</script>
 </body>
 </html>
