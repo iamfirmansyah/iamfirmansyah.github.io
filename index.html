@@ -115,6 +115,55 @@
       .legend { display: none; }
     }
 
+    /* mobile: layered view + bottom sheet */
+    .layers { display: none; }
+    .scrim { display: none; }
+    .sheet-top { display: none; }
+    @media (max-width: 720px) {
+      header.top { padding: 16px 0 14px; }
+      .me img { width: 64px; height: 64px; }
+      .me h1 { font-size: 21px; }
+      .me h1 .pill { display: flex; width: max-content; margin-top: 4px; }
+      .me p { font-size: 13.5px; }
+      .actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+      .actions .btn { justify-content: center; }
+      .actions .btn.wa { grid-column: span 2; }
+      .explorer { border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); }
+      .ex-bar { padding: 12px; }
+      .ex-title { min-width: 0; flex-basis: 100%; font-size: 12px; }
+      .seg { flex: 1; } .seg button { flex: 1; padding: 8px 6px; }
+      #btnTrace { flex-basis: 100%; justify-content: center; }
+      .ex-body { min-height: 0; }
+      .stage { display: none; }
+      .layers { display: block; padding: 14px 12px 16px; background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size: 18px 18px; }
+      .m-intro { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--soft); margin-bottom: 14px; }
+      .m-intro b { color: var(--ink); }
+      .layer { margin-bottom: 4px; }
+      .layer-name { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 0 0 6px 2px; }
+      .layer.core .layer-name { color: var(--green); }
+      .layer.bad .layer-name { color: var(--red); }
+      .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .tile { display: flex; gap: 9px; align-items: stretch; text-align: left; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 10px; padding: 9px 10px; box-shadow: 2px 2px 0 var(--ink); cursor: pointer; transition: transform .1s; }
+      .tile:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+      .tile i { width: 7px; border-radius: 3px; border: 1px solid var(--ink); flex: none; background: var(--c); }
+      .tile b { display: block; font-size: 14px; line-height: 1.25; }
+      .tile small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--faint); line-height: 1.35; margin-top: 2px; }
+      .tile.wide { grid-column: span 2; }
+      .tile.active { background: var(--ink); color: #fff; } .tile.active small { color: #c9cfca; }
+      .tile.warn { background: var(--red-soft); }
+      .arrow { text-align: center; color: var(--faint); font-size: 16px; line-height: 1; margin: 6px 0 8px; }
+      .panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-height: 74vh; border: 0; border-top: 1.5px solid var(--ink); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.2); transform: translateY(105%); transition: transform .28s ease; padding-top: 0; }
+      .panel.open { transform: none; }
+      .sheet-top { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--paper); padding: 10px 0 8px; margin-bottom: 4px; z-index: 1; }
+      .sheet-top::before { content: ''; position: absolute; left: 50%; top: 5px; width: 40px; height: 4px; border-radius: 4px; background: var(--line); transform: translateX(-50%); }
+      .sheet-top button { margin-left: auto; border: 1.5px solid var(--ink); background: var(--paper); border-radius: 8px; padding: 4px 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
+      .scrim { display: block; position: fixed; inset: 0; background: rgba(20, 26, 22, .35); z-index: 55; opacity: 0; pointer-events: none; transition: opacity .25s; }
+      .scrim.open { opacity: 1; pointer-events: auto; }
+      section.sec { padding-top: 48px; }
+      .card { padding: 18px; }
+      .cta-end .card { padding: 22px; }
+    }
+
     /* quick facts */
     .facts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 22px 0 0; }
     .fact-card { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 12px; padding: 12px 14px; }
@@ -185,7 +234,7 @@
     <div class="actions">
       <a class="btn green" href="Imam-Firmansyah-CV.pdf" target="_blank" rel="noopener">↓ CV (PDF)</a>
       <a class="btn" href="mailto:imamfirmansyah724@gmail.com">Email</a>
-      <a class="btn" href="https://wa.me/6281210693437" target="_blank" rel="noopener">WhatsApp · 0812-1069-3437</a>
+      <a class="btn wa" href="https://wa.me/6281210693437" target="_blank" rel="noopener">WhatsApp · 0812-1069-3437</a>
       <a class="btn" href="https://linkedin.com/in/iam-fireman" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/iamfirmansyah" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -213,6 +262,7 @@
         </div>
         <div class="hint" id="hint">↖ click a box · press ▶ to follow one request<span class="swipe"> · swipe ↔</span></div>
       </div>
+      <div class="layers" id="layers"></div>
       <aside class="panel" id="panel" aria-live="polite"></aside>
     </div>
   </div>
@@ -343,6 +393,7 @@
     </div>
   </section>
 
+  <div class="scrim" id="scrim"></div>
   <footer><span>© 2026 Imam Firmansyah</span><span class="mono">"Mulai aja dulu."</span></footer>
 </main>
 
@@ -489,10 +540,41 @@
     views[name] = { g, nodeEls, edgeEls, L, pk, byId };
   }
 
+  const LAYERS = {
+    v5: [['Clients', ['patient', 'doctor', 'partners'], ''], ['Edge', ['nginx', 'legacy'], ''], ['V5 · modular monolith', ['api', 'realtime', 'worker'], 'core'], ['Data', ['mysql', 'valkey'], ''], ['Partners & services', ['insurers', 'payments', 'video', 'pharmacy', 'push', 'sentry', 'aiEye'], '']],
+    v4: [['Clients', ['patient', 'doctor', 'partners'], ''], ['Gateway', ['gateway'], 'core'], ['Services', ['services'], ''], ['Database', ['shared'], 'bad']],
+  };
+  const TAGC = { client: 'var(--blue-soft)', core: 'var(--green-soft)', data: 'var(--violet-soft)', ext: 'var(--amber-soft)', legacy: 'var(--amber-soft)', bad: 'var(--red-soft)' };
+  const mobile = () => matchMedia('(max-width: 720px)').matches;
+  const layersEl = document.getElementById('layers');
+  const scrim = document.getElementById('scrim');
+  function buildLayers() {
+    const intro = mode === 'v5'
+      ? 'The telemedicine system I work on at <b>YesDok</b>. Tap any box to see what it does and what I did there, or press <b>▶ Trace</b> to follow one consultation.'
+      : 'Where we came from: a gateway in front of ~15 services that all shared <b>one MySQL</b>. Tap a box.';
+    let h = `<div class="m-intro">${intro}</div>`;
+    LAYERS[mode].forEach(([name, ids, cls], li) => {
+      if (li) h += '<div class="arrow">↓</div>';
+      h += `<div class="layer ${cls}"><div class="layer-name">${name}</div><div class="tiles">`;
+      ids.forEach((id, k) => {
+        const i = INFO[id]; const wide = ids.length === 1 || (ids.length % 2 === 1 && k === ids.length - 1);
+        h += `<button class="tile${wide ? ' wide' : ''}${i.kind === 'bad' ? ' warn' : ''}" data-tile="${id}" style="--c:${TAGC[i.kind]}"><i></i><span><b>${i.title.replace(/^V5 /, '')}</b>${i.sub ? `<small>${i.sub}</small>` : ''}</span></button>`;
+      });
+      h += '</div></div>';
+    });
+    layersEl.innerHTML = h;
+    layersEl.querySelectorAll('[data-tile]').forEach((b) => b.addEventListener('click', () => { stopTrace(); select(b.dataset.tile); }));
+  }
+  function tileHighlight(id) { layersEl.querySelectorAll('[data-tile]').forEach((t) => t.classList.toggle('active', t.dataset.tile === id)); }
+  function openSheet() { if (!mobile()) return; panel.classList.add('open'); scrim.classList.add('open'); panel.scrollTop = 0; }
+  function closeSheet() { panel.classList.remove('open'); scrim.classList.remove('open'); }
+  scrim.addEventListener('click', () => { stopTrace(); closeSheet(); tileHighlight(null); });
+
   function render(id, extra) {
     const i = INFO[id];
     const k = { client: 'var(--blue-soft)', core: 'var(--green-soft)', data: 'var(--violet-soft)', ext: 'var(--amber-soft)', legacy: 'var(--amber-soft)', bad: 'var(--red-soft)' }[i.kind];
     let h = '';
+    h += '<div class="sheet-top"><button type="button" data-close>Close ✕</button></div>';
     if (extra) h += `<div class="step">${extra}</div>`;
     h += `<span class="kind" style="--k:${k}">${KIND[i.kind]}</span><h2>${i.title}</h2>`;
     for (const p of i.body) h += `<p>${p}</p>`;
@@ -505,6 +587,7 @@
     }
     panel.innerHTML = h;
     panel.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { setMode(b.dataset.mode); select(b.dataset.go); }));
+    const cb = panel.querySelector('[data-close]'); if (cb) cb.addEventListener('click', () => { stopTrace(); closeSheet(); tileHighlight(null); });
   }
 
   function highlight(id, edgeKey) {
@@ -515,7 +598,7 @@
     for (const [a, b] of v.L.edges) { const p = v.edgeEls[a + '>' + b]; const hot = edgeKey ? edgeKey === a + '>' + b || edgeKey === b + '>' + a : id && (a === id || b === id); p.classList.toggle('hot', !!hot); p.classList.toggle('dim', !!id && !hot); }
   }
 
-  function select(id) { active = id; render(id); highlight(id); document.getElementById('hint').style.display = 'none'; }
+  function select(id) { active = id; render(id); highlight(id); tileHighlight(id); openSheet(); document.getElementById('hint').style.display = 'none'; }
 
   function setMode(m) {
     if (m === mode) return;
@@ -523,7 +606,7 @@
     for (const [n, v] of Object.entries(views)) v.g.classList.toggle('hidden', n !== m);
     document.getElementById('btnV4').setAttribute('aria-pressed', m === 'v4');
     document.getElementById('btnV5').setAttribute('aria-pressed', m === 'v5');
-    highlight(null);
+    highlight(null); buildLayers(); closeSheet();
     render(m === 'v4' ? 'shared' : 'intro');
   }
 
@@ -542,12 +625,13 @@
   function runTrace(i = 0) {
     const v = views.v5;
     if (!tracing) return;
-    if (i >= TRACE.length) { stopTrace(); render('intro'); return; }
+    if (i >= TRACE.length) { stopTrace(); closeSheet(); tileHighlight(null); render('intro'); return; }
     const [a, b, text] = TRACE[i];
     const key = a + '>' + b; const path = v.edgeEls[key];
     const reverse = !v.L.edges.some(([x, y]) => x === a && y === b);
-    highlight(b, key);
-    render(b, `STEP ${i + 1}/${TRACE.length} (simplified) · ${text}`);
+    highlight(b, key); tileHighlight(b);
+    render(b, `STEP ${i + 1}/${TRACE.length} (simplified) · ${text}`); openSheet();
+    if (mobile()) { traceTimer = setTimeout(() => runTrace(i + 1), 3400); return; }
     animate(path, v.pk, reverse, () => { traceTimer = setTimeout(() => runTrace(i + 1), 2600); });
   }
   function stopTrace() {
@@ -556,7 +640,7 @@
     if (views.v5) views.v5.pk.style.display = 'none';
   }
 
-  build('v4', V4); build('v5', V5);
+  build('v4', V4); build('v5', V5); buildLayers();
   document.querySelectorAll('.shipped [data-go]').forEach((b) => b.addEventListener('click', () => {
     stopTrace(); setMode(b.dataset.mode || 'v5'); select(b.dataset.go);
     document.getElementById('explorer').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -566,7 +650,7 @@
   document.getElementById('btnV4').onclick = () => setMode('v4');
   document.getElementById('btnV5').onclick = () => setMode('v5');
   document.getElementById('btnTrace').onclick = () => {
-    if (tracing) { stopTrace(); highlight(null); render('intro'); return; }
+    if (tracing) { stopTrace(); highlight(null); tileHighlight(null); closeSheet(); render('intro'); return; }
     setMode('v5'); tracing = true; document.getElementById('btnTrace').textContent = '■ Stop trace'; document.getElementById('hint').style.display = 'none'; runTrace(0);
   };
 })();
