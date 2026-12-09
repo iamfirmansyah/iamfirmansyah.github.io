@@ -249,7 +249,7 @@
 <main class="wrap">
   <div class="explorer" id="explorer">
     <div class="ex-bar">
-      <div class="ex-title">yesdok/backend-architecture.svg <span>· the system I build. Click any box.</span></div>
+      <div class="ex-title">telemedicine-platform/backend-architecture.svg <span>· the system I build. Click any box.</span></div>
       <div class="seg" role="group" aria-label="Architecture version">
         <button id="btnV4" aria-pressed="false">V4 · before</button>
         <button id="btnV5" aria-pressed="true">V5 · now</button>
@@ -274,16 +274,16 @@
 
   <div class="facts">
     <div class="fact-card"><b>Senior / Lead Backend</b><span>role I'm looking for</span></div>
-    <div class="fact-card"><b>7 years</b><span>5+ at YesDok, promoted to Lead</span></div>
+    <div class="fact-card"><b>7 years</b><span>5+ in telemedicine, promoted to Lead</span></div>
     <div class="fact-card"><b>~450 routes</b><span>API gateway I designed</span></div>
     <div class="fact-card"><b>6 developers</b><span>coordinated across BE, web, QA</span></div>
     <div class="fact-card"><b>January 2027</b><span>hybrid Jakarta or remote</span></div>
   </div>
 
   <section class="sec" id="shipped">
-    <div class="kicker">At YesDok</div>
+    <div class="kicker">Current role</div>
     <h2>Features I've worked on</h2>
-    <p style="color:var(--soft);max-width:680px;margin:-6px 0 18px">YesDok products I worked on as part of the team. Click a feature to see where it lives in the system.</p>
+    <p style="color:var(--soft);max-width:680px;margin:-6px 0 18px">Products I worked on as part of the team at a telemedicine company. Click a feature to see where it lives in the system.</p>
     <div class="shipped">
       <button data-go="aiEye">AI eye scan · cataract detection</button>
       <button data-go="video">Video call &amp; chat system</button>
@@ -307,7 +307,7 @@
       <div class="card">
         <div class="job">
           <div class="job-head"><h3>Lead Backend Developer</h3><span class="when">2021 — now</span></div>
-          <div class="org">PT YesDok Indonesia · telemedicine · promoted from Backend Developer</div>
+          <div class="org">Indonesian telemedicine company · promoted from Backend Developer</div>
           <ul>
             <li><b>Architecture:</b> designed API Gateway v4 (~450 routes, ~15 services); contributed to and now maintain V5, a modular monolith on Bun, Hono and TypeScript.</li>
             <li><b>Worked on:</b> AI eye scan for cataract detection, video call &amp; chat, payments, database replication, VivaMedika web video, specialist &amp; GP doctor system, internal monitoring.</li>
@@ -331,7 +331,7 @@
         <div class="job">
           <div class="job-head"><h3>B.Sc. Computer Science</h3><span class="when">2020 — 2024</span></div>
           <div class="org">STTI NIIT I-Tech · Jakarta</div>
-          <ul><li>Thesis: RFID and QR-code attendance system, built for YesDok.</li></ul>
+          <ul><li>Thesis: RFID and QR-code attendance system, built for my employer.</li></ul>
         </div>
       </div>
     </div>
@@ -410,7 +410,7 @@
   // ---------- node content ----------
   const INFO = {
     intro: { kind: 'core', title: 'This is the system I work on', body: [
-      'YesDok is an Indonesian telemedicine platform: patients consult doctors by video or chat, insurers can cover it, prescriptions go to pharmacies for delivery. Nearly 500K users and 6,000+ doctors by the company\'s count.',
+      'An Indonesian telemedicine platform: patients consult doctors by video or chat, insurers can cover it, prescriptions go to pharmacies for delivery. Nearly 500K users and 6,000+ doctors by the company\'s count.',
       'I\'m the backend lead and have worked on almost every feature on this map. Click any box to see what it does and what I did there, switch to <b>V4</b> to see where we came from, or press <b>▶ Trace a consultation</b>.'],
       facts: [['7 yrs', 'software engineering, 5+ on this system'], ['~450', 'routes in the gateway I designed']] },
     patient: { kind: 'client', title: 'Patient app', sub: 'iOS · Android · web', body: ['Patients book consultations, chat and video-call doctors, pay or use insurance, and order medicine.'],
@@ -555,7 +555,7 @@
   const scrim = document.getElementById('scrim');
   function buildLayers() {
     const intro = mode === 'v5'
-      ? 'The telemedicine system I work on at <b>YesDok</b>. Tap any box to see what it does and what I did there, or press <b>▶ Trace</b> to follow one consultation.'
+      ? 'The telemedicine system I work on. Tap any box to see what it does and what I did there, or press <b>▶ Trace</b> to follow one consultation.'
       : 'Where we came from: a gateway in front of ~15 services that all shared <b>one MySQL</b>. Tap a box.';
     let h = `<div class="m-intro">${intro}</div>`;
     LAYERS[mode].forEach(([name, ids, cls], li) => {
