@@ -203,7 +203,11 @@
     .proj p { color: var(--soft); font-size: 15px; flex: 1; }
     .proj .foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13px; }
     .proj .foot span { font-family: var(--mono); color: var(--faint); font-size: 12px; }
-    .proj .foot b { color: var(--green); }
+    .proj .foot b { color: var(--green); white-space: nowrap; }
+    .proj.wide { grid-column: 1 / -1; }
+    .proj.wide ul { margin: 10px 0 0 18px; color: var(--soft); font-size: 15px; }
+    .proj.wide li { margin-top: 4px; }
+    .proj.wide li b { color: var(--ink); }
 
     table.skills { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 3px 3px 0 var(--ink); }
     .skills th, .skills td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 14.5px; vertical-align: top; }
@@ -211,7 +215,7 @@
     .skills th { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); background: var(--canvas); border-bottom: 1.5px solid var(--ink); }
     .skills td:first-child { font-weight: 700; white-space: nowrap; }
     .skills td.learn { color: var(--soft); }
-    @media (max-width: 760px) { .skills thead { display: none; } .skills td { display: block; border-bottom: 0; padding: 6px 16px; } .skills tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 0; } .skills td.learn::before { content: 'Learning: '; color: var(--faint); } }
+    @media (max-width: 760px) { .skills thead { display: none; } .skills td { display: block; border-bottom: 0; padding: 6px 16px; } .skills tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 0; } .skills td.learn:empty { display: none; } .skills td.learn::before { content: 'Learning: '; color: var(--faint); } }
 
     .cta-end { margin: 64px 0 0; }
     .cta-end .card { background: var(--ink); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 28px; box-shadow: 4px 4px 0 var(--green-2); }
@@ -338,9 +342,20 @@
   </section>
 
   <section class="sec" id="projects">
-    <div class="kicker">Side projects</div>
-    <h2>Products I founded and built</h2>
+    <div class="kicker">Projects</div>
+    <h2>Products I lead and build</h2>
     <div class="two">
+      <a class="card proj wide" href="https://medismu.com" target="_blank" rel="noopener">
+        <span class="kind2">Software Architect &amp; Full-Stack Lead · Dec 2026 to now</span>
+        <h3>MedisMu</h3>
+        <p>Telemedicine as a health benefit for employees and their families. I joined an early-stage product and led it to production with the team: four portals (patient, doctor, HR, admin) in one modular monolith.</p>
+        <ul>
+          <li><b>Architecture:</b> decision records for module ownership and for specialist video appointments, with booking rules enforced in the database, a transactional outbox and a swappable video provider (limited internal release).</li>
+          <li><b>Full stack:</b> features from database to UI, including chat attachments, web push and search over 12,144 ICD-10 codes, with 31 database migrations.</li>
+          <li><b>Reliability:</b> fixed race conditions that charged quotas twice and a database deadlock; 23 small releases in 5 days behind 620+ automated tests.</li>
+        </ul>
+        <div class="foot"><span>Next.js · React · TypeScript · PostgreSQL · WebRTC · PWA</span><b>medismu.com →</b></div>
+      </a>
       <a class="card proj" href="https://yukpuncak.com" target="_blank" rel="noopener">
         <span class="kind2">Founder &amp; Product Manager · live product</span>
         <h3>YukPuncak</h3>
@@ -375,7 +390,8 @@
       <thead><tr><th>Area</th><th>In production</th><th>Hands-on / learning now</th></tr></thead>
       <tbody>
         <tr><td>Languages</td><td>PHP, TypeScript, JavaScript, Go, SQL</td><td class="learn">Java 21, Python</td></tr>
-        <tr><td>Backend</td><td>Laravel, Lumen, Hono on Bun, NestJS, Node.js, Next.js</td><td class="learn">Spring Boot, Quarkus</td></tr>
+        <tr><td>Backend</td><td>Laravel, Lumen, Hono on Bun, NestJS, Node.js</td><td class="learn">Spring Boot, Quarkus</td></tr>
+        <tr><td>Frontend</td><td>React, Next.js, Vue.js, Tailwind CSS, PWA</td><td class="learn"></td></tr>
         <tr><td>Data &amp; async</td><td>MySQL, PostgreSQL, MongoDB, Redis/Valkey, Drizzle, BullMQ, Laravel queue, outbox</td><td class="learn">Kafka</td></tr>
         <tr><td>APIs &amp; security</td><td>REST design, API gateway, Socket.IO, LiveKit, HMAC-SHA512, AES-256, RSA, JWT</td><td class="learn">gRPC</td></tr>
         <tr><td>Infra &amp; ops</td><td>Linux, Nginx, Docker, GitHub Actions, Vercel, Sentry, SSL</td><td class="learn">AWS, Kubernetes, ArgoCD, Datadog</td></tr>
