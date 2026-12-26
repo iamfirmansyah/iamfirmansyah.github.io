@@ -22,7 +22,7 @@
     .contact { margin-top: 6px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 7.9pt; color: #5e5a51; }
     .contact span + span::before { content: "  /  "; color: #b9b2a3; }
 
-    h2 { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 8pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #5e5a51; margin: 12px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #d9d2c3; }
+    h2 { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 8pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #5e5a51; margin: 12px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #d9d2c3; break-after: avoid; }
     p { margin-bottom: 4px; }
     ul { margin: 3px 0 0 13px; }
     li { margin-bottom: 2.5px; }
@@ -98,6 +98,16 @@
   </div>
 
   <h2>Projects</h2>
+  <div class="proj" style="break-inside: auto;">
+    <div class="proj-head"><span class="proj-name">MedisMu: telemedicine &amp; employee health benefits · Software Architect &amp; Full-Stack Lead</span><a class="proj-link" href="https://medismu.com">medismu.com</a></div>
+    <div>Joined an early-stage product in December 2026 and led it to production with the team: patient, doctor, HR and admin portals in one application. Next.js, React, TypeScript, PostgreSQL (row-level security), WebRTC, PWA.</div>
+    <ul>
+      <li><b>Architecture:</b> wrote the decision records (ADRs) for a modular monolith with clear module ownership, and for specialist video appointments as a separate domain: booking rules enforced in the database, a transactional outbox with PostgreSQL-backed jobs, and a swappable video provider (limited internal release).</li>
+      <li><b>Full-stack delivery:</b> built features from database to UI across all four portals, including chat attachments, web push, search over 12,144 ICD-10 codes, and call-quality logging, with 31 database migrations.</li>
+      <li><b>Concurrency:</b> reproduced and fixed race conditions that created duplicate consultations and charged quotas twice, and removed a database deadlock that broke doctor pages mid-consultation.</li>
+      <li><b>Releases:</b> managed 23 small production releases in 5 days, with pull requests, 620+ automated tests, migration checks and post-release verification.</li>
+    </ul>
+  </div>
   <div class="proj">
     <div class="proj-head"><span class="proj-name">YukPuncak: villa booking platform · Founder &amp; Product Manager</span><a class="proj-link" href="https://yukpuncak.com">yukpuncak.com</a></div>
     <div>Founded the company and lead the product: a booking marketplace for villas in the Puncak area: search by date and guests, category and amenity filters, weekday/weekend pricing, partner (owner) onboarding, with iOS and Android apps. Next.js.</div>
@@ -118,12 +128,13 @@
   <h2>Skills</h2>
   <dl class="skills">
     <dt>Languages</dt><dd>PHP, TypeScript, JavaScript, Go, SQL, Python, Java</dd>
-    <dt>Backend</dt><dd>Laravel, Lumen, Hono (Bun), NestJS, Node.js/Express, Next.js, Spring Boot, Quarkus; REST API design, API gateway, modular monolith</dd>
+    <dt>Backend</dt><dd>Laravel, Lumen, Hono (Bun), NestJS, Node.js/Express, Spring Boot, Quarkus; REST API design, API gateway, modular monolith</dd>
+    <dt>Frontend</dt><dd>React, Next.js, Vue.js, Tailwind CSS, PWA</dd>
     <dt>Data &amp; messaging</dt><dd>MySQL, PostgreSQL, MongoDB, Redis/Valkey, Drizzle ORM, BullMQ, Laravel Queue, outbox pattern, Kafka</dd>
     <dt>Realtime &amp; security</dt><dd>Socket.IO, WebRTC (LiveKit), HMAC-SHA512, AES-256-CBC, RSA, JWT/session auth</dd>
     <dt>Infra &amp; ops</dt><dd>Linux, Nginx, Docker, GitHub Actions, Vercel, Sentry, SSL/certbot, AWS, Kubernetes, ArgoCD, Datadog</dd>
     <dt>AI-native</dt><dd>Claude Code, agentic workflows, MCP, Claude API (LLM integration), AI-assisted code review</dd>
-    <dt>Practices</dt><dd>ADRs, strangler migration, code review, incident response, requirements &amp; specs, stakeholder management</dd>
+    <dt>Practices</dt><dd>ADRs, strangler migration, code review, race-condition &amp; end-to-end testing, release management, incident response, requirements &amp; specs, stakeholder management</dd>
   </dl>
   <p class="note" style="margin-top:4px">Production experience: everything above except Python, Java, Spring Boot, Quarkus, Kafka, AWS, Kubernetes, ArgoCD and Datadog, which I use in hands-on projects and am actively deepening.</p>
 
